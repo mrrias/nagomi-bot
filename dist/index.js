@@ -1,9 +1,9 @@
 "use strict";
-// 2.12
+// 2.13
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.client = void 0;
 //  notes  //
-// user guide cmd added -> channel.ts
+// fixed the panel select menu
 //  requirements  //
 require("dotenv/config");
 const seyfert_1 = require("seyfert");

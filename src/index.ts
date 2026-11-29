@@ -1,11 +1,11 @@
 
-// 2.12
+// 2.13
 
 
 
 //  notes  //
 
-// user guide cmd added -> channel.ts
+// fixed the panel select menu
 
 
 

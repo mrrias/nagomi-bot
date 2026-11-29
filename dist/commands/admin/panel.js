@@ -26,11 +26,19 @@ const selectMenu = new seyfert_1.StringSelectMenu()
     .setCustomId("ticket:category")
     .setPlaceholder("Choose a ticket type")
     .setValuesLength({ min: 1, max: 1 })
-    .setOptions(Object.entries(types_1.ticketTypeLabels).map(([value, label]) => ({
-    label,
-    value,
-    description: `${label} support`
-})));
+    .setOptions(Object.entries(types_1.ticketTypeLabels).map(([value, label]) => {
+    const descriptions = {
+        apply: "Apply for staff positions.",
+        report: "Report another member to staff for breaking server rules.",
+        partner: "Discuss partnership with our server.",
+        help: "General inquiries or matters that do not fit another category.",
+    };
+    return {
+        label,
+        value,
+        description: descriptions[value] ?? `${label}`
+    };
+}));
 const row = new seyfert_1.ActionRow()
     .setComponents([selectMenu]);
 let TicketPanel = class TicketPanel extends seyfert_1.Command {
