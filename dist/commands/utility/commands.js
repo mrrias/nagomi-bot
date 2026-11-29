@@ -12,7 +12,7 @@ const varCmds_1 = require("../../components/variables/varCmds");
 //   command information  //
 let SlashCommandsCommand = class SlashCommandsCommand extends seyfert_1.Command {
     async run(ctx) {
-        const categories = ["Utility", "Tickets"];
+        const categories = ["Utility", "Tickets", "Admin"];
         const container = new seyfert_1.Container()
             .setColor(varMain_1.embedColor);
         container.addComponents(new seyfert_1.TextDisplay().setContent("# Nagomi Slash Commands\n\n" +

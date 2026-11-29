@@ -28,6 +28,13 @@ exports.slashCommands = [
         permissions: "Administrator"
     },
     {
+        name: "guide",
+        description: "Post the server channel guide.",
+        category: "Admin",
+        usage: "/guide",
+        permissions: "Administrator"
+    },
+    {
         name: "close",
         description: "Close the current ticket.",
         category: "Tickets",

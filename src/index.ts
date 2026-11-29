@@ -1,12 +1,11 @@
 
-// 2.9
+// 2.10
 
 
 
 //  notes  //
 
-// variable updates (channel list)
-// folders/files organised
+// version one of guide
 
 
 

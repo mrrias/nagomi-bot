@@ -44,7 +44,7 @@ exports.posting = {
         channelId: "1464960108046979235"
     },
     polls: {
-        desription: "Weekly server poll.",
+        description: "Weekly server poll.",
         channelId: "1558061023888412792"
     }
 };

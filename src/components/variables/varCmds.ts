@@ -1,7 +1,7 @@
 export interface SlashCommandInfo {
     name: string;
     description: string;
-    category: "Utility" | "Tickets";
+    category: "Utility" | "Tickets" | "Admin";
     usage: string;
     permissions?: string;
 }
@@ -30,6 +30,13 @@ export const slashCommands = [
         description: "Create the support ticket panel.",
         category: "Tickets",
         usage: "/panel",
+        permissions: "Administrator"
+    },
+    {
+        name: "guide",
+        description: "Post the server channel guide.",
+        category: "Admin",
+        usage: "/guide",
         permissions: "Administrator"
     },
     {

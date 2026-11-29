@@ -25,7 +25,7 @@ import { slashCommands } from "../../components/variables/varCmds";
 
 export default class SlashCommandsCommand extends Command {
     async run(ctx: CommandContext) {
-        const categories = ["Utility", "Tickets"] as const;
+        const categories = ["Utility", "Tickets", "Admin"] as const;
         const container = new Container()
             .setColor(embedColor);
 
