@@ -1,88 +1,88 @@
 export const embedColor = 0xff99e9;
 
 export const info = {
-    welcome: {
+    Welcome: {
         description: "Welcome messages for new members.",
         channelId: "1551550700373278801"
     },
-    mail: {
+    Mail: {
         description: "Server updates and important notices.",
         channelId: "1551550700373278801"
     },
-    rules: {
+    Rules: {
         description: "Server rules.",
         channelId: "1551550700373278801"
     },
-    partners: {
+    Partners: {
         description: "Server partners.",
         channelId: "1551550700373278801"
     },
-    boosts: {
+    Boosts: {
         description: "Server booster messages.",
         channelId: "1551550700373278801"
     },
-    updates: {
+    Updates: {
         description: "Development updates for Nagomi bot",
         channelId: "1551550700373278801"
     }
 } as const;
 
 export const desk = {
-    guide: {
+    Guide: {
         description: "Server guide.",
         channelId: "1461753198132859083"
     },
-    tickets: {
+    Tickets: {
         description: "Open a ticket to talk to staff or apply for staff roles.",
         channelId: "1461377727994138664"
     }
 } as const;
 
 export const posting = {
-    positivity: {
+    Positivity: {
         description: "Daily positive messages.",
         channelId: "1464960108046979235"
     },
-    polls: {
+    Polls: {
         description: "Weekly server poll.",
         channelId: "1558061023888412792"
     }
 } as const;
 
 export const main = {
-    levels: {
+    Levels: {
         description: "Member level notifications.",
         channelId: "1460998884267655310"
     },
-    intro: {
+    Intro: {
         description: "Post an introduction about yourself.",
         channelId: "1461227116103335996"
     },
-    chat: {
+    Chat: {
         description: "Nagomi general conversation channel.",
         channelId: "1376928550371725422"
     },
-    counting: {
+    Counting: {
         description: "Server counting.",
         channelId: "1461590258922553475"
     },
-    media: {
+    Media: {
         description: "Post images and/or other forms of media (must follow server rules).",
         channelId: "1461026632037830882"
     },
-    selfies: {
+    Selfies: {
         description: "Post a selfie (must follow server rules).",
         channelId: "1464976842514759772"
     },
-    bump: {
+    Bump: {
         description: "Help the server grow by bumping the listing.",
         channelId: "1461219219608965132"
     },
-    wordle: {
+    Wordle: {
         description: "Complete the daily wordle.",
         channelId: "1463488288978505799"
     },
-    bots: {
+    Bots: {
         description: "Use bot commands.",
         channelId: "1461037430009368650"
     },
@@ -96,15 +96,15 @@ export const mental = {
 } as const;
 
 export const voice = {
-    hangout: {
+    Hangout: {
         description: "General voice channel.",
         channelId: "1551878057042645053"
     },
-    stream: {
+    Stream: {
         description: "Streaming events take place here, also may stream games with friends.",
         channelId: "1551878454264336394"
     },
-    lofi: {
+    Lofi: {
         description: "24/7 lofi music radio.",
         channelId: "1490994958121832458"
     },

@@ -32,14 +32,14 @@ const channelGroups: [string, ChannelGroup][] = [
 const channelGuide = new Container()
     .setColor(embedColor)
     .addComponents(
-        new TextDisplay().setContent("# Nagomi Channel Guide\n\nHere are the server channels and what they are for."),
+        new TextDisplay().setContent("# Nagomi Channel Guide\n\nBelow is a list of channels and a short description of the use."),
         new Separator().setDivider(true),
         ...channelGroups.flatMap(([groupName, channels], index) => {
             const entries = Object.entries(channels)
                 .filter(([, channel]) => channel.channelId)
                 .map(([name, channel]) => {
                     const displayName = name.replace(/([a-z])([A-Z])/g, "$1 $2");
-                    return `- **${displayName}** <#${channel.channelId}> — ${channel.description}`;
+                    return `- **${displayName}** <#${channel.channelId}> **~** ${channel.description}`;
                 });
 
             if (entries.length === 0) {

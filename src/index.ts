@@ -1,11 +1,12 @@
 
-// 2.10
+// 2.11
 
 
 
 //  notes  //
 
-// version one of guide
+// guide finished
+// format updates
 
 
 
