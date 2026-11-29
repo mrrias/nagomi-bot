@@ -3,8 +3,7 @@ DONE = alt + d
 CANCEL = alt + c
 
 
-✔ create new server guide @done (11/29/2026, 12:01:11 PM)
-✔ add user guide cmd @done (11/29/2026, 12:49:28 PM)
+☐ fix ticket select menu
 
 ☐ upgrade support when we get staff
     ☐ ticket => direct msg
