@@ -1,11 +1,12 @@
 
-// 2.8
+// 2.9
 
 
 
 //  notes  //
 
-// partnership ticket added
+// variable updates (channel list)
+// folders/files organised
 
 
 

@@ -1,9 +1,10 @@
 "use strict";
-// 2.8
+// 2.9
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.client = void 0;
 //  notes  //
-// partnership ticket added
+// variable updates (channel list)
+// folders/files organised
 //  requirements  //
 require("dotenv/config");
 const seyfert_1 = require("seyfert");

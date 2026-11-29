@@ -51,7 +51,7 @@ const row = new ActionRow<StringSelectMenu>()
 
 @Declare({
     name: "panel",
-    description: "Create the support ticket panel",
+    description: "[ ADMIN ] Create ticket panel.",
     defaultMemberPermissions: ["Administrator"]
 })
 
