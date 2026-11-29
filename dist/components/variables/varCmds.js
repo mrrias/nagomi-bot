@@ -9,6 +9,12 @@ exports.slashCommands = [
         usage: "/help"
     },
     {
+        name: "channels",
+        description: "View the server channel guide.",
+        category: "Utility",
+        usage: "/channels"
+    },
+    {
         name: "commands",
         description: "View a list of every slash command.",
         category: "Utility",

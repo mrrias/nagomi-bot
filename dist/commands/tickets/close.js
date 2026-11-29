@@ -70,7 +70,7 @@ let CloseTicketCommand = class CloseTicketCommand extends seyfert_1.Command {
 CloseTicketCommand = __decorate([
     (0, seyfert_1.Declare)({
         name: "close",
-        description: "Close this ticket"
+        description: "[ STAFF ]Close this ticket"
     })
     //  command execution  //
 ], CloseTicketCommand);

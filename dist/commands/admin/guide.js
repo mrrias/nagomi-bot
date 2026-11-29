@@ -7,35 +7,7 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 const seyfert_1 = require("seyfert");
-const varMain_1 = require("../../components/variables/varMain");
-const channelGroups = [
-    ["Information", varMain_1.info],
-    ["Desk", varMain_1.desk],
-    ["Posting", varMain_1.posting],
-    ["Main", varMain_1.main],
-    ["Mental", varMain_1.mental],
-    ["Voice", varMain_1.voice]
-];
-const channelGuide = new seyfert_1.Container()
-    .setColor(varMain_1.embedColor)
-    .addComponents(new seyfert_1.TextDisplay().setContent("# Nagomi Channel Guide\n\nBelow is a list of channels and a short description of the use."), new seyfert_1.Separator().setDivider(true), ...channelGroups.flatMap(([groupName, channels], index) => {
-    const entries = Object.entries(channels)
-        .filter(([, channel]) => channel.channelId)
-        .map(([name, channel]) => {
-        const displayName = name.replace(/([a-z])([A-Z])/g, "$1 $2");
-        return `- **${displayName}** <#${channel.channelId}> **~** ${channel.description}`;
-    });
-    if (entries.length === 0) {
-        return [];
-    }
-    const components = [
-        new seyfert_1.TextDisplay().setContent(`### ${groupName}\n${entries.join("\n")}`)
-    ];
-    if (index < channelGroups.length - 1) {
-        components.push(new seyfert_1.Separator().setDivider(true));
-    }
-    return components;
-}));
+const channelGuide_1 = require("../../components/channelGuide");
 let ServerGuideCommand = class ServerGuideCommand extends seyfert_1.Command {
     async onPermissionsFail(ctx) {
         await ctx.write({
@@ -61,7 +33,7 @@ let ServerGuideCommand = class ServerGuideCommand extends seyfert_1.Command {
         await ctx.deferReply(true);
         try {
             await ctx.client.messages.write(ctx.channelId, {
-                components: [channelGuide],
+                components: [(0, channelGuide_1.createChannelGuide)()],
                 flags: seyfert_1.MessageFlags.IsComponentsV2
             });
             await ctx.deleteResponse();

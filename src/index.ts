@@ -1,12 +1,11 @@
 
-// 2.11
+// 2.12
 
 
 
 //  notes  //
 
-// guide finished
-// format updates
+// user guide cmd added -> channel.ts
 
 
 

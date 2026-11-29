@@ -14,7 +14,7 @@ import { STAFF_ROLE_ID } from "../../tickets/types";
 
 @Declare({
     name: "close",
-    description: "Close this ticket"
+    description: "[ STAFF ]Close this ticket"
 })
 
 

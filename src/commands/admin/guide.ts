@@ -3,58 +3,9 @@ import {
     Command,
     MessageFlags,
     type CommandContext,
-    Container,
-    TextDisplay,
-    Separator,
     PermissionFlagsBits,
 } from "seyfert";
-import {
-    embedColor,
-    info,
-    desk,
-    posting,
-    main,
-    mental,
-    voice
-} from "../../components/variables/varMain";
-
-type ChannelGroup = Record<string, { description: string; channelId: string }>;
-
-const channelGroups: [string, ChannelGroup][] = [
-    ["Information", info],
-    ["Desk", desk],
-    ["Posting", posting],
-    ["Main", main],
-    ["Mental", mental],
-    ["Voice", voice]
-];
-
-const channelGuide = new Container()
-    .setColor(embedColor)
-    .addComponents(
-        new TextDisplay().setContent("# Nagomi Channel Guide\n\nBelow is a list of channels and a short description of the use."),
-        new Separator().setDivider(true),
-        ...channelGroups.flatMap(([groupName, channels], index) => {
-            const entries = Object.entries(channels)
-                .filter(([, channel]) => channel.channelId)
-                .map(([name, channel]) => {
-                    const displayName = name.replace(/([a-z])([A-Z])/g, "$1 $2");
-                    return `- **${displayName}** <#${channel.channelId}> **~** ${channel.description}`;
-                });
-
-            if (entries.length === 0) {
-                return [];
-            }
-
-            const components: (TextDisplay | Separator)[] = [
-                new TextDisplay().setContent(`### ${groupName}\n${entries.join("\n")}`)
-            ];
-            if (index < channelGroups.length - 1) {
-                components.push(new Separator().setDivider(true));
-            }
-            return components;
-        })
-    );
+import { createChannelGuide } from "../../components/channelGuide";
 
 @Declare({
     name: "guide",
@@ -90,7 +41,7 @@ export default class ServerGuideCommand extends Command {
 
         try {
             await ctx.client.messages.write(ctx.channelId, {
-                components: [channelGuide],
+                components: [createChannelGuide()],
                 flags: MessageFlags.IsComponentsV2
             });
             await ctx.deleteResponse();
