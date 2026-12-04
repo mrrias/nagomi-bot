@@ -1,14 +1,13 @@
 
-// 2.14
+// 2.15
 
 
 
 //  notes  //
 
-// help command updated
-// also fixed deployment issues I only just found
-// I had the code for the old bot running as well as the new code which was breaking some 
-// command (help command included)
+// first version of bot status added
+
+
 
 
 
@@ -16,10 +15,25 @@
 
 import "dotenv/config";
 
-import { Client } from "seyfert";
+import {
+    Client,
+    ActivityType, 
+    PresenceUpdateStatus
+} from "seyfert";
+
 
 // create seyfert client
-const client = new Client();
+const client = new Client({
+    presence: (shardId) => ({
+        status: PresenceUpdateStatus.Online,
+        activities: [{
+            name: "With all my cute friends <3",
+            type: ActivityType.Playing,
+        }],
+        since: Date.now(),
+        afk: false,
+    })
+});
 
 
 

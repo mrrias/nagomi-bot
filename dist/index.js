@@ -1,17 +1,24 @@
 "use strict";
-// 2.14
+// 2.15
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.client = void 0;
 //  notes  //
-// help command updated
-// also fixed deployment issues I only just found
-// I had the code for the old bot running as well as the new code which was breaking some 
-// command (help command included)
+// first version of bot status added
 //  requirements  //
 require("dotenv/config");
 const seyfert_1 = require("seyfert");
 // create seyfert client
-const client = new seyfert_1.Client();
+const client = new seyfert_1.Client({
+    presence: (shardId) => ({
+        status: seyfert_1.PresenceUpdateStatus.Online,
+        activities: [{
+                name: "With all my cute friends <3",
+                type: seyfert_1.ActivityType.Playing,
+            }],
+        since: Date.now(),
+        afk: false,
+    })
+});
 exports.client = client;
 //  errors  //
 // handles unhandled promise rejections
