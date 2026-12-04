@@ -1,11 +1,14 @@
 
-// 2.13
+// 2.14
 
 
 
 //  notes  //
 
-// fixed the panel select menu
+// help command updated
+// also fixed deployment issues I only just found
+// I had the code for the old bot running as well as the new code which was breaking some 
+// command (help command included)
 
 
 

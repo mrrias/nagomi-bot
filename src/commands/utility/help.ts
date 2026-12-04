@@ -34,6 +34,7 @@ const guideContainer = new Container()
         "### Useful Bot Commands \n" +
         "* `/help` brings up a general guide. \n" +
         "* `/commands` brings up a list of all slash commands. \n" +
+        "* `/channels` opens a full list of server channels.\n" +
         "* `/bug-report` notifies developers if you have found a bug in the bot.\n"
     ),
     new Separator().setDivider(true),

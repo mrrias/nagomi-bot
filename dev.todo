@@ -3,8 +3,7 @@ DONE = alt + d
 CANCEL = alt + c
 
 
-✔ fix ticket select menu @done (11/29/2026, 10:01:50 PM)
-☐ update /help
+✔ update /help @done (12/4/2026, 10:43:25 PM)
 ☐ set bot status
 
 ☐ upgrade support when we get staff

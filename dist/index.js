@@ -1,9 +1,12 @@
 "use strict";
-// 2.13
+// 2.14
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.client = void 0;
 //  notes  //
-// fixed the panel select menu
+// help command updated
+// also fixed deployment issues I only just found
+// I had the code for the old bot running as well as the new code which was breaking some 
+// command (help command included)
 //  requirements  //
 require("dotenv/config");
 const seyfert_1 = require("seyfert");
