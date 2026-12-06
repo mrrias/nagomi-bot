@@ -1,9 +1,9 @@
 "use strict";
-// 2.15
+// 2.16
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.client = void 0;
 //  notes  //
-// first version of bot status added
+// status updated
 //  requirements  //
 require("dotenv/config");
 const seyfert_1 = require("seyfert");
@@ -12,12 +12,12 @@ const client = new seyfert_1.Client({
     presence: (shardId) => ({
         status: seyfert_1.PresenceUpdateStatus.Online,
         activities: [{
-                name: "With all my cute friends <3",
-                type: seyfert_1.ActivityType.Playing,
+                name: "Use /help to get started!",
+                type: seyfert_1.ActivityType.Streaming,
             }],
         since: Date.now(),
         afk: false,
-    })
+    }),
 });
 exports.client = client;
 //  errors  //

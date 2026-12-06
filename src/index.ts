@@ -1,11 +1,11 @@
 
-// 2.15
+// 2.16
 
 
 
 //  notes  //
 
-// first version of bot status added
+// status updated
 
 
 
@@ -25,12 +25,12 @@ const client = new Client({
     presence: (shardId) => ({
         status: PresenceUpdateStatus.Online,
         activities: [{
-            name: "With all my cute friends <3",
-            type: ActivityType.Playing,
+            name: "Use /help to get started!", 
+            type: ActivityType.Streaming,
         }],
         since: Date.now(),
         afk: false,
-    })
+    }),
 });
 
 
