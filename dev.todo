@@ -2,8 +2,10 @@ NEW = ctrl + enter
 DONE = alt + d
 CANCEL = alt + c
 
-✔ change status @done (12/6/2026, 11:25:34 AM)
-☐ check support ticket perms
-
-☐ upgrade support when we get staff
-    ☐ ticket => direct msg
+☐ support 
+    ☐ add in modmail system for dm support
+        ☐ /vent
+        ☐ /options (close, etc)
+    ☐ make modmail anonymous 
+    ☐ add transcripts
+    ☐ add head staff log where users are visable to allow for moderation
