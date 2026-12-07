@@ -9,3 +9,5 @@ CANCEL = alt + c
     ☐ make modmail anonymous 
     ☐ add transcripts
     ☐ add head staff log where users are visable to allow for moderation
+
+☐ add .env to other laptop
