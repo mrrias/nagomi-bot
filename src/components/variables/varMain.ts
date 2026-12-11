@@ -1,4 +1,10 @@
+// embed color
+
 export const embedColor = 0xff99e9;
+
+
+
+// information channels
 
 export const info = {
     Welcome: {
@@ -27,6 +33,10 @@ export const info = {
     }
 } as const;
 
+
+
+// staff desk channels
+
 export const desk = {
     Guide: {
         description: "Server guide.",
@@ -38,6 +48,10 @@ export const desk = {
     }
 } as const;
 
+
+
+// posting channels
+
 export const posting = {
     Positivity: {
         description: "Daily positive messages.",
@@ -48,6 +62,10 @@ export const posting = {
         channelId: "1558061023888412792"
     }
 } as const;
+
+
+
+// main channels
 
 export const main = {
     Levels: {
@@ -85,15 +103,23 @@ export const main = {
     Bots: {
         description: "Use bot commands.",
         channelId: "1461037430009368650"
-    },
+    }
 } as const;
+
+
+
+// mental channels
 
 export const mental = {
     placeholder: {
         description: "Placeholder",
         channelId: ""
-    },
+    }
 } as const;
+
+
+
+// voice channels
 
 export const voice = {
     Hangout: {
@@ -107,5 +133,5 @@ export const voice = {
     Lofi: {
         description: "24/7 lofi music radio.",
         channelId: "1490994958121832458"
-    },
+    }
 } as const;

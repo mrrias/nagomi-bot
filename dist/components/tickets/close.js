@@ -3,7 +3,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 const seyfert_1 = require("seyfert");
 const closing_1 = require("../../tickets/closing");
 const types_1 = require("../../tickets/types");
-//  component execution  //
+// close ticket component
 class CloseTicket extends seyfert_1.ComponentCommand {
     componentType = "Button";
     customId = /^ticket:close:\d+$/;
@@ -56,7 +56,7 @@ class CloseTicket extends seyfert_1.ComponentCommand {
             ctx.client.logger.info(`[TICKETS] Closed channel ${ctx.channelId}, sent transcript to ${ticket.logChannelId}, owner ${ticket.ownerId}, closed by ${ctx.author.id}, guild ${ctx.guildId}`);
         }
         catch (error) {
-            console.error("[PRISM] Failed to close ticket:", error);
+            console.error("[TICKETS] Failed to close ticket:", error);
             if (ticketClosed) {
                 if (!transcriptSent) {
                     ctx.client.logger.error(`[TICKETS] Channel ${ctx.channelId} was closed but its transcript was not sent.`);

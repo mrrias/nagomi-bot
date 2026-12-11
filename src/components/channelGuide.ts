@@ -9,6 +9,8 @@ import {
     voice
 } from "./variables/varMain";
 
+// channel group definitions
+
 type ChannelGroup = Record<string, { description: string; channelId: string }>;
 
 const channelGroups: [string, ChannelGroup][] = [
@@ -19,6 +21,10 @@ const channelGroups: [string, ChannelGroup][] = [
     ["Mental", mental],
     ["Voice", voice]
 ];
+
+
+
+// channel guide creation
 
 export function createChannelGuide() {
     return new Container()

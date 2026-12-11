@@ -8,7 +8,7 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 Object.defineProperty(exports, "__esModule", { value: true });
 const seyfert_1 = require("seyfert");
 const varMain_1 = require("../../components/variables/varMain");
-//   command information  //
+// help message
 const guideContainer = new seyfert_1.Container()
     .setColor(varMain_1.embedColor)
     .addComponents(new seyfert_1.TextDisplay().setContent("# Welcome to the Nagomi!\n\n" +
@@ -17,14 +17,17 @@ const guideContainer = new seyfert_1.Container()
     "* https://discord.com/channels/1376928479160963083/1379535229278097661 \n" +
     "* https://discord.com/channels/1376928479160963083/1376928550371725422 \n" +
     "* https://discord.com/channels/1376928479160963083/1461377727994138664 \n" +
-    "* https://discord.com/channels/1376928479160963083/1574987129887400026"), new seyfert_1.Separator().setDivider(true), new seyfert_1.TextDisplay().setContent("### Useful Bot Commands \n" +
-    "* `/help` brings up a general guide. \n" +
-    "* `/commands` brings up a list of all slash commands. \n" +
+    "* https://discord.com/channels/1376928479160963083/1574987129887400026"), new seyfert_1.Separator().setDivider(true), new seyfert_1.TextDisplay().setContent("### Useful Bot Commands\n" +
+    "* `/help` brings up a general guide.\n" +
+    "* `/commands` brings up a list of all slash commands.\n" +
     "* `/channels` opens a full list of server channels.\n" +
-    "* `/bug-report` notifies developers if you have found a bug in the bot.\n"), new seyfert_1.Separator().setDivider(true), new seyfert_1.TextDisplay().setContent("### Links \n" +
-    "* [**Server Website**](https://mrrias.github.io/nagomi/) \n" +
-    "* [**Github Repo**](https://github.com/mrrias/nagomi-bot) \n" +
-    "* [**Head Developer**](https://github.com/mrrias) \n"));
+    "* `/vent` opens an anonymous support conversation from the support server.\n" +
+    "* `/options` gives support staff conversation tools in DMs with the bot.\n" +
+    "* `/bug-report` notifies developers if you have found a bug in the bot."), new seyfert_1.Separator().setDivider(true), new seyfert_1.TextDisplay().setContent("### Links\n" +
+    "* [**Server Website**](https://mrrias.github.io/nagomi/)\n" +
+    "* [**GitHub Repo**](https://github.com/mrrias/nagomi-bot)\n" +
+    "* [**Head Developer**](https://github.com/mrrias)"));
+// help command
 let ServerGuideCommand = class ServerGuideCommand extends seyfert_1.Command {
     async run(ctx) {
         await ctx.write({
@@ -36,8 +39,7 @@ let ServerGuideCommand = class ServerGuideCommand extends seyfert_1.Command {
 ServerGuideCommand = __decorate([
     (0, seyfert_1.Declare)({
         name: "help",
-        description: "Get a general guide for Prism."
+        description: "Get a general guide for Nagomi."
     })
-    //   command execution  //
 ], ServerGuideCommand);
 exports.default = ServerGuideCommand;

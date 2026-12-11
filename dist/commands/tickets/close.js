@@ -9,7 +9,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 const seyfert_1 = require("seyfert");
 const closing_1 = require("../../tickets/closing");
 const types_1 = require("../../tickets/types");
-//  command information  //
+// close ticket command
 let CloseTicketCommand = class CloseTicketCommand extends seyfert_1.Command {
     async run(ctx) {
         if (!ctx.inGuild()) {
@@ -54,7 +54,7 @@ let CloseTicketCommand = class CloseTicketCommand extends seyfert_1.Command {
             ctx.client.logger.info(`[TICKETS] Closed channel ${ctx.channelId}, sent transcript to ${ticket.logChannelId}, owner ${ticket.ownerId}, closed by ${ctx.author.id}, guild ${ctx.guildId}`);
         }
         catch (error) {
-            console.error("[PRISM] Failed to close ticket:", error);
+            console.error("[TICKETS] Failed to close ticket:", error);
             if (ticketClosed) {
                 if (!transcriptSent) {
                     ctx.client.logger.error(`[TICKETS] Channel ${ctx.channelId} was closed but its transcript was not sent.`);
@@ -72,6 +72,5 @@ CloseTicketCommand = __decorate([
         name: "close",
         description: "[ STAFF ]Close this ticket"
     })
-    //  command execution  //
 ], CloseTicketCommand);
 exports.default = CloseTicketCommand;

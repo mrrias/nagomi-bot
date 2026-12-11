@@ -7,9 +7,7 @@ import {
     MessageFlags
 } from "seyfert";
 
-
-
-//   command information   //
+// bug report options
 
 const options = {
     bug: createStringOption({
@@ -18,16 +16,15 @@ const options = {
     })
 };
 
+
+
+// bug report command
+
 @Declare({
     name: "bug-report",
     description: "Report a bug to head developer."
 })
 @Options(options)
-
-
-
-//   command execution   //
-
 export default class BugReportCommand extends Command {
     async run(ctx: CommandContext<typeof options>) {
         const { bug } = ctx.options;
@@ -44,6 +41,7 @@ export default class BugReportCommand extends Command {
                 flags: MessageFlags.Ephemeral
             });
         } catch (error) {
+            ctx.client.logger.error("[BUG-REPORT] Failed to send a bug report.", error);
             await ctx.write({
                 content: "Failed to send the bug report. Please try again later.",
                 flags: MessageFlags.Ephemeral

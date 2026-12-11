@@ -8,19 +8,12 @@ import {
 import { prepareTicketClose, sendTicketTranscript } from "../../tickets/closing";
 import { STAFF_ROLE_ID } from "../../tickets/types";
 
-
-
-//  command information  //
+// close ticket command
 
 @Declare({
     name: "close",
     description: "[ STAFF ]Close this ticket"
 })
-
-
-
-//  command execution  //
-
 export default class CloseTicketCommand extends Command {
     async run(ctx: CommandContext) {
         if (!ctx.inGuild()) {
@@ -73,7 +66,7 @@ export default class CloseTicketCommand extends Command {
                 `[TICKETS] Closed channel ${ctx.channelId}, sent transcript to ${ticket.logChannelId}, owner ${ticket.ownerId}, closed by ${ctx.author.id}, guild ${ctx.guildId}`
             );
         } catch (error) {
-            console.error("[PRISM] Failed to close ticket:", error);
+            console.error("[TICKETS] Failed to close ticket:", error);
 
             if (ticketClosed) {
                 if (!transcriptSent) {

@@ -9,7 +9,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 const seyfert_1 = require("seyfert");
 const types_1 = require("../../tickets/types");
 const varMain_1 = require("../../components/variables/varMain");
-//  command information  //
+// ticket panel content
 const container = new seyfert_1.Container()
     .setColor(varMain_1.embedColor)
     .addComponents(new seyfert_1.TextDisplay().setContent("# Nagomi Ticket \n" +
@@ -22,6 +22,7 @@ const container = new seyfert_1.Container()
     "```Discuss partnership with our server here.``` \n" +
     "### Help \n" +
     "```General inquiries or any matters that do not fit any of the above.``` \n"));
+// ticket type selection
 const selectMenu = new seyfert_1.StringSelectMenu()
     .setCustomId("ticket:category")
     .setPlaceholder("Choose a ticket type")
@@ -41,6 +42,7 @@ const selectMenu = new seyfert_1.StringSelectMenu()
 }));
 const row = new seyfert_1.ActionRow()
     .setComponents([selectMenu]);
+// ticket panel command
 let TicketPanel = class TicketPanel extends seyfert_1.Command {
     async onPermissionsFail(ctx) {
         await ctx.write({
@@ -73,7 +75,7 @@ let TicketPanel = class TicketPanel extends seyfert_1.Command {
             await ctx.deleteResponse();
         }
         catch (error) {
-            console.error("[PRISM] Failed to post ticket panel:", error);
+            console.error("[TICKETS] Failed to post ticket panel:", error);
             await ctx.editOrReply({
                 content: "The ticket panel could not be posted. Please try again or contact a server administrator."
             });
@@ -86,6 +88,5 @@ TicketPanel = __decorate([
         description: "[ ADMIN ] Create ticket panel.",
         defaultMemberPermissions: ["Administrator"]
     })
-    //  command execution  //
 ], TicketPanel);
 exports.default = TicketPanel;

@@ -7,13 +7,14 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 const seyfert_1 = require("seyfert");
-//   command information   //
+// bug report options
 const options = {
     bug: (0, seyfert_1.createStringOption)({
         description: "Describe the bug you found.",
         required: true
     })
 };
+// bug report command
 let BugReportCommand = class BugReportCommand extends seyfert_1.Command {
     async run(ctx) {
         const { bug } = ctx.options;
@@ -29,6 +30,7 @@ let BugReportCommand = class BugReportCommand extends seyfert_1.Command {
             });
         }
         catch (error) {
+            ctx.client.logger.error("[BUG-REPORT] Failed to send a bug report.", error);
             await ctx.write({
                 content: "Failed to send the bug report. Please try again later.",
                 flags: seyfert_1.MessageFlags.Ephemeral
@@ -42,6 +44,5 @@ BugReportCommand = __decorate([
         description: "Report a bug to head developer."
     }),
     (0, seyfert_1.Options)(options)
-    //   command execution   //
 ], BugReportCommand);
 exports.default = BugReportCommand;

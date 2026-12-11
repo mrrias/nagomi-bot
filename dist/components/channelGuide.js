@@ -11,6 +11,7 @@ const channelGroups = [
     ["Mental", varMain_1.mental],
     ["Voice", varMain_1.voice]
 ];
+// channel guide creation
 function createChannelGuide() {
     return new seyfert_1.Container()
         .setColor(varMain_1.embedColor)

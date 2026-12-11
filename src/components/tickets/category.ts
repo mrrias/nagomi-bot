@@ -12,13 +12,7 @@ import {
     ticketTypeLabels
 } from "../../tickets/types";
 
-
-
-//  component information  //
-
-
-
-//  component execution  //
+// ticket category component
 
 export default class SelectTicketType extends ComponentCommand {
     componentType = "StringSelect" as const;

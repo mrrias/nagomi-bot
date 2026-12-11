@@ -18,9 +18,7 @@ import {
     ticketTypeLabels
 } from "../../tickets/types";
 
-
-
-//  component information  //
+// ticket permissions
 
 const ticketPermissions =
     PermissionFlagsBits.ViewChannel |
@@ -29,11 +27,15 @@ const ticketPermissions =
     PermissionFlagsBits.AttachFiles |
     PermissionFlagsBits.EmbedLinks;
 
+
+
+// ticket creation state
+
 const pendingTickets = new Set<string>();
 
 
 
-//  modal execution  //
+// ticket creation modal
 
 export default class CreateTicket extends ModalCommand {
     customId = /^ticket:reason:(apply|report|partner|help)$/;
@@ -207,7 +209,7 @@ export default class CreateTicket extends ModalCommand {
                 content: `Your ticket has been created: <#${ticket.id}>`
             });
         } catch (error) {
-            console.error("[PRISM] Failed to create ticket:", error);
+            console.error("[TICKETS] Failed to create ticket:", error);
             await ctx.editOrReply({
                 content: "The ticket could not be created. Please contact a server administrator."
             });

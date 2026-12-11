@@ -1,49 +1,63 @@
 "use strict";
-// 2.16
+// NEW VERSION
+// 3.0
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.client = void 0;
 //  notes  //
-// status updated
+// MAJOR UPDATES
+/*
+Venting system added
+Vent related commands and logs all complete
+This is version one of vent system so may be bugs
+
+----------------------------------------------------------------------------------
+
+Data folder and vent data file have been pushed for this update
+as they have been emptied, however, these will not be pushed again
+in future updates to the bot.
+
+----------------------------------------------------------------------------------
+
+Currently only one vent can be openned by a
+user at a time and staff are only able to take one vent on at a time
+We will aim to upgrade the amount of chats staff can reply to at once
+but currently I am unsure as to how to make that work.
+*/
 //  requirements  //
 require("dotenv/config");
 const seyfert_1 = require("seyfert");
-// create seyfert client
+// bot client
 const client = new seyfert_1.Client({
-    presence: (shardId) => ({
+    presence: shardId => ({
         status: seyfert_1.PresenceUpdateStatus.Online,
         activities: [{
                 name: "Use /help to get started!",
-                type: seyfert_1.ActivityType.Streaming,
+                type: seyfert_1.ActivityType.Streaming
             }],
         since: Date.now(),
-        afk: false,
-    }),
+        afk: false
+    })
 });
 exports.client = client;
-//  errors  //
-// handles unhandled promise rejections
-process.on("unhandledRejection", (reason) => {
-    console.error("[PRISM] Unhandled promise rejection:", reason);
+// process error handlers
+process.on("unhandledRejection", reason => {
+    console.error("[NAGOMI] Unhandled promise rejection:", reason);
 });
-// handles uncaught exceptions
-process.on("uncaughtException", (error) => {
-    console.error("[PRISM] Uncaught exception:", error);
+process.on("uncaughtException", error => {
+    console.error("[NAGOMI] Uncaught exception:", error);
     process.exit(1);
 });
-//  start  //
+// bot startup
 async function startBot() {
     try {
-        // connect to discord and load commands and events
         await client.start();
-        console.log("[PRISM] Bot started successfully!");
-        // register application commands with discord
+        console.log("[NAGOMI] Bot started successfully!");
         await client.uploadCommands();
-        console.log("[PRISM] Application commands uploaded successfully!");
+        console.log("[NAGOMI] Application commands uploaded successfully!");
     }
     catch (error) {
-        console.error("[PRISM] Failed to start:", error);
+        console.error("[NAGOMI] Failed to start:", error);
         process.exitCode = 1;
     }
 }
-//  launch  //
 void startBot();

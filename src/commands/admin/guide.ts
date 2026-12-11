@@ -3,9 +3,11 @@ import {
     Command,
     MessageFlags,
     type CommandContext,
-    PermissionFlagsBits,
+    PermissionFlagsBits
 } from "seyfert";
 import { createChannelGuide } from "../../components/channelGuide";
+
+// server guide command
 
 @Declare({
     name: "guide",

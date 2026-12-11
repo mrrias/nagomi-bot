@@ -15,6 +15,8 @@ export default config.bot({
 
     intents: [
         "Guilds",
+        "GuildMessages",
+        "DirectMessages",
         "MessageContent"
     ]
 });

@@ -2,8 +2,7 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 const seyfert_1 = require("seyfert");
 const types_1 = require("../../tickets/types");
-//  component information  //
-//  component execution  //
+// ticket category component
 class SelectTicketType extends seyfert_1.ComponentCommand {
     componentType = "StringSelect";
     customId = "ticket:category";

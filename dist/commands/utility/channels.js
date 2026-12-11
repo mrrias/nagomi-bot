@@ -8,6 +8,7 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 Object.defineProperty(exports, "__esModule", { value: true });
 const seyfert_1 = require("seyfert");
 const channelGuide_1 = require("../../components/channelGuide");
+// channels command
 let ChannelsCommand = class ChannelsCommand extends seyfert_1.Command {
     async run(ctx) {
         if (!ctx.inGuild()) {

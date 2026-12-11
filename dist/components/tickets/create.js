@@ -2,14 +2,15 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 const seyfert_1 = require("seyfert");
 const types_1 = require("../../tickets/types");
-//  component information  //
+// ticket permissions
 const ticketPermissions = seyfert_1.PermissionFlagsBits.ViewChannel |
     seyfert_1.PermissionFlagsBits.SendMessages |
     seyfert_1.PermissionFlagsBits.ReadMessageHistory |
     seyfert_1.PermissionFlagsBits.AttachFiles |
     seyfert_1.PermissionFlagsBits.EmbedLinks;
+// ticket creation state
 const pendingTickets = new Set();
-//  modal execution  //
+// ticket creation modal
 class CreateTicket extends seyfert_1.ModalCommand {
     customId = /^ticket:reason:(apply|report|partner|help)$/;
     async run(ctx) {
@@ -146,7 +147,7 @@ class CreateTicket extends seyfert_1.ModalCommand {
             });
         }
         catch (error) {
-            console.error("[PRISM] Failed to create ticket:", error);
+            console.error("[TICKETS] Failed to create ticket:", error);
             await ctx.editOrReply({
                 content: "The ticket could not be created. Please contact a server administrator."
             });

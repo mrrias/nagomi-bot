@@ -3,6 +3,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.ticketQuestions = exports.STAFF_ROLE_ID = exports.ticketTypeLabels = void 0;
 exports.isTicketType = isTicketType;
 const seyfert_1 = require("seyfert");
+// ticket type definitions
 exports.ticketTypeLabels = {
     apply: "Apply",
     report: "Report",
@@ -10,6 +11,7 @@ exports.ticketTypeLabels = {
     help: "Help"
 };
 exports.STAFF_ROLE_ID = "1573628588349980764";
+// ticket questions
 exports.ticketQuestions = {
     apply: [
         {
@@ -90,6 +92,7 @@ exports.ticketQuestions = {
         }
     ]
 };
+// ticket type validation
 function isTicketType(value) {
     return Object.prototype.hasOwnProperty.call(exports.ticketTypeLabels, value);
 }

@@ -1,10 +1,16 @@
+// slash command type
+
 export interface SlashCommandInfo {
     name: string;
     description: string;
-    category: "Utility" | "Tickets" | "Admin";
+    category: "Utility" | "Tickets" | "Modmail" | "Admin";
     usage: string;
     permissions?: string;
 }
+
+
+
+// slash command definitions
 
 export const slashCommands = [
     {
@@ -51,5 +57,24 @@ export const slashCommands = [
         category: "Tickets",
         usage: "/close",
         permissions: "Staff, Apply admin, or Administrator"
+    },
+    {
+        name: "vent",
+        description: "Open an anonymous support conversation.",
+        category: "Modmail",
+        usage: "/vent (in the support server or bot DM)"
+    },
+    {
+        name: "report",
+        description: "Report your active support conversation to staff.",
+        category: "Modmail",
+        usage: "/report (in the support server or bot DM)"
+    },
+    {
+        name: "options",
+        description: "Manage, report, or request closure of your current support conversation.",
+        category: "Modmail",
+        usage: "/options <action> (in DMs with the bot)",
+        permissions: "Staff actions require support roles; members can report their own conversation."
     }
 ] satisfies readonly SlashCommandInfo[];

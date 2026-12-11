@@ -8,6 +8,7 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 Object.defineProperty(exports, "__esModule", { value: true });
 const seyfert_1 = require("seyfert");
 const channelGuide_1 = require("../../components/channelGuide");
+// server guide command
 let ServerGuideCommand = class ServerGuideCommand extends seyfert_1.Command {
     async onPermissionsFail(ctx) {
         await ctx.write({

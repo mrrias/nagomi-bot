@@ -1,5 +1,7 @@
 import { Label, TextInputStyle } from "seyfert";
 
+// ticket type definitions
+
 export const ticketTypeLabels = {
     apply: "Apply",
     report: "Report",
@@ -10,6 +12,10 @@ export const ticketTypeLabels = {
 export const STAFF_ROLE_ID = "1573628588349980764";
 
 export type TicketType = keyof typeof ticketTypeLabels;
+
+
+
+// ticket questions
 
 export const ticketQuestions = {
     apply: [
@@ -80,7 +86,6 @@ export const ticketQuestions = {
             style: TextInputStyle.Short,
             maxLength: 20
         }
-
     ],
     help: [
         {
@@ -92,6 +97,10 @@ export const ticketQuestions = {
         }
     ]
 } as const;
+
+
+
+// ticket type validation
 
 export function isTicketType(value: string): value is TicketType {
     return Object.prototype.hasOwnProperty.call(ticketTypeLabels, value);

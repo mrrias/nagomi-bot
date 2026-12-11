@@ -5,6 +5,8 @@ import {
     type UsingClient
 } from "seyfert";
 
+// transcript creation
+
 const messagesPerPage = 100;
 const ticketOwnerPrefix = "prism-ticket-owner:";
 
@@ -64,6 +66,10 @@ async function createTranscript(client: UsingClient, channelId: string) {
         ].join("\n");
     }).join("\n\n") || "No messages were found in this ticket.";
 }
+
+
+
+// ticket close preparation
 
 export async function prepareTicketClose(
     client: UsingClient,
@@ -125,6 +131,10 @@ export async function prepareTicketClose(
         transcript: await createTranscript(client, channelId)
     };
 }
+
+
+
+// transcript delivery
 
 export async function sendTicketTranscript(
     client: UsingClient,

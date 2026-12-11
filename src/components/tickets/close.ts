@@ -7,7 +7,7 @@ import {
 import { prepareTicketClose, sendTicketTranscript } from "../../tickets/closing";
 import { STAFF_ROLE_ID } from "../../tickets/types";
 
-//  component execution  //
+// close ticket component
 
 export default class CloseTicket extends ComponentCommand {
     componentType = "Button" as const;
@@ -71,7 +71,7 @@ export default class CloseTicket extends ComponentCommand {
                 `[TICKETS] Closed channel ${ctx.channelId}, sent transcript to ${ticket.logChannelId}, owner ${ticket.ownerId}, closed by ${ctx.author.id}, guild ${ctx.guildId}`
             );
         } catch (error) {
-            console.error("[PRISM] Failed to close ticket:", error);
+            console.error("[TICKETS] Failed to close ticket:", error);
 
             if (ticketClosed) {
                 if (!transcriptSent) {

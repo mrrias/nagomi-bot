@@ -3,6 +3,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.prepareTicketClose = prepareTicketClose;
 exports.sendTicketTranscript = sendTicketTranscript;
 const seyfert_1 = require("seyfert");
+// transcript creation
 const messagesPerPage = 100;
 const ticketOwnerPrefix = "prism-ticket-owner:";
 async function createTranscript(client, channelId) {
@@ -39,6 +40,7 @@ async function createTranscript(client, channelId) {
         ].join("\n");
     }).join("\n\n") || "No messages were found in this ticket.";
 }
+// ticket close preparation
 async function prepareTicketClose(client, guild, channelId) {
     const channel = await guild.channels.fetch(channelId);
     if (!("topic" in channel) ||
@@ -86,6 +88,7 @@ async function prepareTicketClose(client, guild, channelId) {
         transcript: await createTranscript(client, channelId)
     };
 }
+// transcript delivery
 async function sendTicketTranscript(client, channelId, ticket, closer) {
     await client.messages.write(ticket.logChannelId, {
         content: `## Ticket transcript\n` +

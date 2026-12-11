@@ -6,6 +6,8 @@ import {
 } from "seyfert";
 import { createChannelGuide } from "../../components/channelGuide";
 
+// channels command
+
 @Declare({
     name: "channels",
     description: "View the server channel guide. (member guide command)"

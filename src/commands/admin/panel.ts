@@ -7,31 +7,33 @@ import {
     TextDisplay,
     ActionRow,
     StringSelectMenu,
-    PermissionFlagsBits,
+    PermissionFlagsBits
 } from "seyfert";
 import { ticketTypeLabels } from "../../tickets/types";
 import { embedColor } from "../../components/variables/varMain";
 
-
-
-//  command information  //
+// ticket panel content
 
 const container = new Container()
-.setColor(embedColor)
-.addComponents(
-    new TextDisplay().setContent(
-        "# Nagomi Ticket \n" +
-        "-# Select from the below options when opening a ticket. Only one ticket can be open at a time. If you have multiple concerns please open a help ticket. \n" +
-        "### Apply \n" +
-        "```Apply for staff positions.``` \n" +
-        "### Report \n" +
-        "```Report another member to staff for breaking server rules.``` \n" +
-        "### Partner \n" +
-        "```Discuss partnership with our server here.``` \n" +
-        "### Help \n" +
-        "```General inquiries or any matters that do not fit any of the above.``` \n"
-    )
-);
+    .setColor(embedColor)
+    .addComponents(
+        new TextDisplay().setContent(
+            "# Nagomi Ticket \n" +
+            "-# Select from the below options when opening a ticket. Only one ticket can be open at a time. If you have multiple concerns please open a help ticket. \n" +
+            "### Apply \n" +
+            "```Apply for staff positions.``` \n" +
+            "### Report \n" +
+            "```Report another member to staff for breaking server rules.``` \n" +
+            "### Partner \n" +
+            "```Discuss partnership with our server here.``` \n" +
+            "### Help \n" +
+            "```General inquiries or any matters that do not fit any of the above.``` \n"
+        )
+    );
+
+
+
+// ticket type selection
 
 const selectMenu = new StringSelectMenu()
     .setCustomId("ticket:category")
@@ -58,16 +60,14 @@ const row = new ActionRow<StringSelectMenu>()
     .setComponents([selectMenu]);
 
 
+
+// ticket panel command
+
 @Declare({
     name: "panel",
     description: "[ ADMIN ] Create ticket panel.",
     defaultMemberPermissions: ["Administrator"]
 })
-
-
-
-//  command execution  //
-
 export default class TicketPanel extends Command {
     async onPermissionsFail(ctx: CommandContext) {
         await ctx.write({
@@ -107,7 +107,7 @@ export default class TicketPanel extends Command {
 
             await ctx.deleteResponse();
         } catch (error) {
-            console.error("[PRISM] Failed to post ticket panel:", error);
+            console.error("[TICKETS] Failed to post ticket panel:", error);
             await ctx.editOrReply({
                 content: "The ticket panel could not be posted. Please try again or contact a server administrator."
             });

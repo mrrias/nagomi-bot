@@ -1,7 +1,9 @@
 "use strict";
+// embed color
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.voice = exports.mental = exports.main = exports.posting = exports.desk = exports.info = exports.embedColor = void 0;
 exports.embedColor = 0xff99e9;
+// information channels
 exports.info = {
     Welcome: {
         description: "Welcome messages for new members.",
@@ -28,6 +30,7 @@ exports.info = {
         channelId: "1551550700373278801"
     }
 };
+// staff desk channels
 exports.desk = {
     Guide: {
         description: "Server guide.",
@@ -38,6 +41,7 @@ exports.desk = {
         channelId: "1461377727994138664"
     }
 };
+// posting channels
 exports.posting = {
     Positivity: {
         description: "Daily positive messages.",
@@ -48,6 +52,7 @@ exports.posting = {
         channelId: "1558061023888412792"
     }
 };
+// main channels
 exports.main = {
     Levels: {
         description: "Member level notifications.",
@@ -84,14 +89,16 @@ exports.main = {
     Bots: {
         description: "Use bot commands.",
         channelId: "1461037430009368650"
-    },
+    }
 };
+// mental channels
 exports.mental = {
     placeholder: {
         description: "Placeholder",
         channelId: ""
-    },
+    }
 };
+// voice channels
 exports.voice = {
     Hangout: {
         description: "General voice channel.",
@@ -104,5 +111,5 @@ exports.voice = {
     Lofi: {
         description: "24/7 lofi music radio.",
         channelId: "1490994958121832458"
-    },
+    }
 };
