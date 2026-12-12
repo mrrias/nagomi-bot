@@ -23,7 +23,7 @@ let VentCommand = class VentCommand extends seyfert_1.Command {
         const existing = (0, state_1.findOpenVentByOwner)(ctx.author.id);
         if (existing) {
             await ctx.write({
-                content: "You already have an open support conversation. Continue in your DMs with the bot.",
+                content: "You already have an open support conversation. Please continue in your DMs with the bot.",
                 flags: seyfert_1.MessageFlags.Ephemeral
             });
             return;
@@ -33,27 +33,27 @@ let VentCommand = class VentCommand extends seyfert_1.Command {
             .setTitle("Anonymous support request")
             .setComponents([
             new seyfert_1.Label()
-                .setLabel("Reason for contacting us today")
+                .setLabel("Tell us a little about what's going on <3")
                 .setComponent(new seyfert_1.TextInput()
                 .setCustomId("support:vent:reason")
                 .setStyle(seyfert_1.TextInputStyle.Paragraph)
-                .setPlaceholder("What is your reason for coming to us today?")
+                .setPlaceholder("I am struggling with...")
                 .setLength({ min: 1, max: 1000 })
                 .setRequired(true)),
             new seyfert_1.Label()
-                .setLabel("How can we help?")
+                .setLabel("What are some of the main emotions you are feeling?")
                 .setComponent(new seyfert_1.TextInput()
                 .setCustomId("support:vent:help")
                 .setStyle(seyfert_1.TextInputStyle.Paragraph)
-                .setPlaceholder("Tell us what support you need.")
+                .setPlaceholder("I am feeling high/low/anxious/depressed...")
                 .setLength({ min: 1, max: 1000 })
                 .setRequired(true)),
             new seyfert_1.Label()
-                .setLabel("Anything else we should know?")
+                .setLabel("Anything else you would like to add :3")
                 .setComponent(new seyfert_1.TextInput()
                 .setCustomId("support:vent:details")
                 .setStyle(seyfert_1.TextInputStyle.Paragraph)
-                .setPlaceholder("Add any details that may help us support you.")
+                .setPlaceholder("Anything else you would like support staff to know...")
                 .setLength({ max: 1000 })
                 .setRequired(false))
         ]);
@@ -63,7 +63,7 @@ let VentCommand = class VentCommand extends seyfert_1.Command {
 VentCommand = __decorate([
     (0, seyfert_1.Declare)({
         name: "vent",
-        description: "Open an anonymous support conversation with staff",
+        description: "Open an anonymous support conversation.",
         integrationTypes: ["GuildInstall"],
         contexts: ["Guild", "BotDM"]
     })

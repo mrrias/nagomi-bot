@@ -116,5 +116,15 @@ function transcriptFor(vent, includeUserIds = true) {
     ].filter(Boolean).join("\n\n");
 }
 function formatTranscriptTimestamp(timestamp) {
-    return timestamp.replace("T", " ").replace(/\.\d{3}Z$/, " UTC");
+    const date = new Date(timestamp);
+    if (Number.isNaN(date.getTime())) {
+        throw new Error(`Invalid support timestamp: ${timestamp}`);
+    }
+    const year = date.getUTCFullYear();
+    const month = String(date.getUTCMonth() + 1).padStart(2, "0");
+    const day = String(date.getUTCDate()).padStart(2, "0");
+    const hour = String(date.getUTCHours()).padStart(2, "0");
+    const minute = String(date.getUTCMinutes()).padStart(2, "0");
+    const second = String(date.getUTCSeconds()).padStart(2, "0");
+    return `${year}-${month}-${day} ${hour}:${minute}:${second} UTC`;
 }

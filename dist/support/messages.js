@@ -48,14 +48,14 @@ function supportMessageEmbed(title, content, attachmentUrls = []) {
 function ventClaimComponents(ventId) {
     const claimButton = new seyfert_1.Button()
         .setCustomId(`modmail:claim:${ventId}`)
-        .setLabel("Claim support")
+        .setLabel("Claim")
         .setStyle(seyfert_1.ButtonStyle.Primary);
     return [new seyfert_1.ActionRow().setComponents([claimButton])];
 }
 function reportCloseComponents(ventId) {
     const closeButton = new seyfert_1.Button()
         .setCustomId(`support:report-close:${ventId}`)
-        .setLabel("Close chat")
+        .setLabel("Close")
         .setStyle(seyfert_1.ButtonStyle.Danger);
     return [new seyfert_1.ActionRow().setComponents([closeButton])];
 }

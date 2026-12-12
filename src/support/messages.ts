@@ -53,7 +53,7 @@ export function supportMessageEmbed(
 export function ventClaimComponents(ventId: string) {
     const claimButton = new Button()
         .setCustomId(`modmail:claim:${ventId}`)
-        .setLabel("Claim support")
+        .setLabel("Claim")
         .setStyle(ButtonStyle.Primary);
     return [new ActionRow<Button>().setComponents([claimButton])];
 }
@@ -61,7 +61,7 @@ export function ventClaimComponents(ventId: string) {
 export function reportCloseComponents(ventId: string) {
     const closeButton = new Button()
         .setCustomId(`support:report-close:${ventId}`)
-        .setLabel("Close chat")
+        .setLabel("Close")
         .setStyle(ButtonStyle.Danger);
     return [new ActionRow<Button>().setComponents([closeButton])];
 }

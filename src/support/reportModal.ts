@@ -13,12 +13,12 @@ export function supportReportModal() {
         .setTitle("Report support conversation")
         .setComponents([
             new Label()
-                .setLabel("Why are you reporting this conversation?")
+                .setLabel("Report reason")
                 .setComponent(
                     new TextInput()
                         .setCustomId("support:report:reason")
                         .setStyle(TextInputStyle.Paragraph)
-                        .setPlaceholder("Tell the support team what happened.")
+                        .setPlaceholder("I am reporting this chat because...")
                         .setLength({ min: 1, max: 1000 })
                         .setRequired(true)
                 )

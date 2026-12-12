@@ -15,7 +15,7 @@ import { findOpenVentByOwner } from "../../support/state";
 
 @Declare({
     name: "vent",
-    description: "Open an anonymous support conversation with staff",
+    description: "Open an anonymous support conversation.",
     integrationTypes: ["GuildInstall"],
     contexts: ["Guild", "BotDM"]
 })
@@ -33,7 +33,7 @@ export default class VentCommand extends Command {
         const existing = findOpenVentByOwner(ctx.author.id);
         if (existing) {
             await ctx.write({
-                content: "You already have an open support conversation. Continue in your DMs with the bot.",
+                content: "You already have an open support conversation. Please continue in your DMs with the bot.",
                 flags: MessageFlags.Ephemeral
             });
             return;
@@ -44,32 +44,32 @@ export default class VentCommand extends Command {
             .setTitle("Anonymous support request")
             .setComponents([
                 new Label()
-                    .setLabel("Reason for contacting us today")
+                    .setLabel("Tell us a little about what's going on <3")
                     .setComponent(
                         new TextInput()
                             .setCustomId("support:vent:reason")
                             .setStyle(TextInputStyle.Paragraph)
-                            .setPlaceholder("What is your reason for coming to us today?")
+                            .setPlaceholder("I am struggling with...")
                             .setLength({ min: 1, max: 1000 })
                             .setRequired(true)
                     ),
                 new Label()
-                    .setLabel("How can we help?")
+                    .setLabel("What are some of the main emotions you are feeling?")
                     .setComponent(
                         new TextInput()
                             .setCustomId("support:vent:help")
                             .setStyle(TextInputStyle.Paragraph)
-                            .setPlaceholder("Tell us what support you need.")
+                            .setPlaceholder("I am feeling high/low/anxious/depressed...")
                             .setLength({ min: 1, max: 1000 })
                             .setRequired(true)
                     ),
                 new Label()
-                    .setLabel("Anything else we should know?")
+                    .setLabel("Anything else you would like to add :3")
                     .setComponent(
                         new TextInput()
                             .setCustomId("support:vent:details")
                             .setStyle(TextInputStyle.Paragraph)
-                            .setPlaceholder("Add any details that may help us support you.")
+                            .setPlaceholder("Anything else you would like support staff to know...")
                             .setLength({ max: 1000 })
                             .setRequired(false)
                     )

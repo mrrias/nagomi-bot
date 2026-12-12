@@ -1,28 +1,10 @@
 "use strict";
-// NEW VERSION
-// 3.0
+// 3.1
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.client = void 0;
 //  notes  //
-// MAJOR UPDATES
-/*
-Venting system added
-Vent related commands and logs all complete
-This is version one of vent system so may be bugs
-
-----------------------------------------------------------------------------------
-
-Data folder and vent data file have been pushed for this update
-as they have been emptied, however, these will not be pushed again
-in future updates to the bot.
-
-----------------------------------------------------------------------------------
-
-Currently only one vent can be openned by a
-user at a time and staff are only able to take one vent on at a time
-We will aim to upgrade the amount of chats staff can reply to at once
-but currently I am unsure as to how to make that work.
-*/
+// updated content in venting system
+// logging format fixed (UTC time)
 //  requirements  //
 require("dotenv/config");
 const seyfert_1 = require("seyfert");

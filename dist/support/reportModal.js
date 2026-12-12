@@ -9,11 +9,11 @@ function supportReportModal() {
         .setTitle("Report support conversation")
         .setComponents([
         new seyfert_1.Label()
-            .setLabel("Why are you reporting this conversation?")
+            .setLabel("Report reason")
             .setComponent(new seyfert_1.TextInput()
             .setCustomId("support:report:reason")
             .setStyle(seyfert_1.TextInputStyle.Paragraph)
-            .setPlaceholder("Tell the support team what happened.")
+            .setPlaceholder("I am reporting this chat because...")
             .setLength({ min: 1, max: 1000 })
             .setRequired(true))
     ]);

@@ -25,9 +25,9 @@ const options = {
         description: "Choose an action for your current support conversation",
         required: true,
         choices: [
-            { name: "Close conversation (assigned staff)", value: "close" },
+            { name: "Close conversation (staff only)", value: "close" },
             { name: "Request conversation close", value: "request_close" },
-            { name: "Report support conversation", value: "report" },
+            { name: "Report conversation", value: "report" },
         ]
     })
 };
@@ -38,7 +38,7 @@ const options = {
 
 @Declare({
     name: "options",
-    description: "Manage, report, or request closure of your current support conversation",
+    description: "Manage, report or request closure of your current support conversation",
     integrationTypes: ["GuildInstall"],
     contexts: ["BotDM"]
 })
