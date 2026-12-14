@@ -1,10 +1,9 @@
 "use strict";
-// 3.1
+// 3.2
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.client = void 0;
 //  notes  //
-// updated content in venting system
-// logging format fixed (UTC time)
+// moved bug reports to server channel
 //  requirements  //
 require("dotenv/config");
 const seyfert_1 = require("seyfert");

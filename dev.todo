@@ -2,8 +2,10 @@ NEW = ctrl + enter
 DONE = alt + d
 CANCEL = alt + c
 
-☐ Review all slash commands
-☐ Move bug reports from dm to a server channel
+✔ Move bug reports from dm to a server channel @done (12/14/2026, 11:51:16 AM)
+☐ change way bugs are submitted 
+    ☐ add screenshot option
 
+☐ Review all slash commands
 ☐ Look at Shiro (old bot) code
     ☐ Decide on potentially adding in prefix commands [?]

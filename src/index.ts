@@ -1,12 +1,11 @@
 
-// 3.1
+// 3.2
 
 
 
 //  notes  //
 
-// updated content in venting system
-// logging format fixed (UTC time)
+// moved bug reports to server channel
 
 
 
