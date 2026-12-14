@@ -3,6 +3,7 @@ DONE = alt + d
 CANCEL = alt + c
 
 ☐ Review all slash commands
+☐ Move bug reports from dm to a server channel
 
 ☐ Look at Shiro (old bot) code
     ☐ Decide on potentially adding in prefix commands [?]
