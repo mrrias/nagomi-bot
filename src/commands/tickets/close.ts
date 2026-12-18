@@ -12,7 +12,7 @@ import { STAFF_ROLE_ID } from "../../tickets/types";
 
 @Declare({
     name: "close",
-    description: "[ STAFF ]Close this ticket"
+    description: "[ STAFF ] Close this ticket"
 })
 export default class CloseTicketCommand extends Command {
     async run(ctx: CommandContext) {

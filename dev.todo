@@ -1,10 +1,8 @@
 NEW = ctrl + enter
 DONE = ctrl + d
 
-✔ change way bugs are submitted @done(26-12-18 14:52)
-    ✔ add screenshot option @done(26-12-18 14:52)
+✔ Review all slash commands @done(26-12-18 14:56)
 
-☐ Review all slash commands
 ☐ Look at Shiro (old bot) code
     ☐ Decide on potentially adding in prefix commands [?]
     
