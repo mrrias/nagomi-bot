@@ -1,7 +1,6 @@
 NEW = ctrl + enter
 DONE = ctrl + d
 
-✔ Review all slash commands @done(26-12-18 14:56)
 
 ☐ Look at Shiro (old bot) code
     ☐ Decide on potentially adding in prefix commands [?]
