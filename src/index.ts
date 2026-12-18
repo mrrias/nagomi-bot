@@ -1,11 +1,12 @@
 
-// 3.2
+// 3.3
 
 
 
 //  notes  //
 
-// moved bug reports to server channel
+// bug reports cleaned
+// added a screenshot option to bug reports
 
 
 

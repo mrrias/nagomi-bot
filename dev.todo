@@ -1,9 +1,8 @@
 NEW = ctrl + enter
 DONE = ctrl + d
 
-✔ Move bug reports from dm to a server channel @done (12/14/2026, 11:51:16 AM)
-☐ change way bugs are submitted 
-    ☐ add screenshot option
+✔ change way bugs are submitted @done(26-12-18 14:52)
+    ✔ add screenshot option @done(26-12-18 14:52)
 
 ☐ Review all slash commands
 ☐ Look at Shiro (old bot) code
