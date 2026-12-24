@@ -1,8 +1,6 @@
 NEW = ctrl + enter
 DONE = ctrl + d
 
-✔ fixed any missed prism -> nagomi@done(26-12-24 14:30)
-✔ fix the button to close ticket (should be outside emebed) @done(26-12-24 14:54)
 
 ☐ Look at Shiro (old bot) code
     ☐ Decide on potentially adding in prefix commands [?]
