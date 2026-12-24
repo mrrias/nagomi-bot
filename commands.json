@@ -1,1 +1,1 @@
-[{"name":"ping","type":1,"nsfw":false,"description":"Check Prism's response","contexts":[0,1,2],"integration_types":[0],"options":[]}]
+[{"name":"ping","type":1,"nsfw":false,"description":"Check Nagomi's response","contexts":[0,1,2],"integration_types":[0],"options":[]}]

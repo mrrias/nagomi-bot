@@ -1,12 +1,13 @@
 
-// 3.3.2
+// 3.4
 
 
 
 //  notes  //
 
-// bug reports cleaned
-// added a screenshot option to bug reports
+// changed prism -> nagomi
+// moved ticket close button out of embed
+// changes untested, but should work fine
 
 
 

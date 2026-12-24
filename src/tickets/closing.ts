@@ -8,7 +8,7 @@ import {
 // transcript creation
 
 const messagesPerPage = 100;
-const ticketOwnerPrefix = "prism-ticket-owner:";
+const ticketOwnerPrefix = "nagomi-ticket-owner:";
 
 export type TicketClosePreparation =
     | {

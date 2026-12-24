@@ -61,7 +61,7 @@ class CreateTicket extends seyfert_1.ModalCommand {
         try {
             await ctx.deferReply(true);
             const guild = await ctx.guild();
-            const topic = `prism-ticket-owner:${ctx.author.id}`;
+            const topic = `nagomi-ticket-owner:${ctx.author.id}`;
             const channels = await guild.channels.list();
             const existingTicket = channels.find(channel => "topic" in channel && channel.topic === topic);
             if (existingTicket) {
@@ -133,9 +133,9 @@ class CreateTicket extends seyfert_1.ModalCommand {
                 .setColor(0xff99e9)
                 .addComponents(new seyfert_1.TextDisplay().setContent(`### ${types_1.ticketTypeLabels[selectedType]} ticket\n` +
                 `<@${ctx.author.id}> A member of the support team will be with you soon.\n\n` +
-                answersText), row);
+                answersText));
             await ticket.messages.write({
-                components: [container],
+                components: [container, row],
                 flags: seyfert_1.MessageFlags.IsComponentsV2,
                 allowed_mentions: {
                     parse: []

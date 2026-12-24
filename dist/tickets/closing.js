@@ -5,7 +5,7 @@ exports.sendTicketTranscript = sendTicketTranscript;
 const seyfert_1 = require("seyfert");
 // transcript creation
 const messagesPerPage = 100;
-const ticketOwnerPrefix = "prism-ticket-owner:";
+const ticketOwnerPrefix = "nagomi-ticket-owner:";
 async function createTranscript(client, channelId) {
     const messages = [];
     let before;

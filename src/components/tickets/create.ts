@@ -98,7 +98,7 @@ export default class CreateTicket extends ModalCommand {
             await ctx.deferReply(true);
 
             const guild = await ctx.guild();
-            const topic = `prism-ticket-owner:${ctx.author.id}`;
+            const topic = `nagomi-ticket-owner:${ctx.author.id}`;
             const channels = await guild.channels.list();
             const existingTicket = channels.find(
                 channel => "topic" in channel && channel.topic === topic
@@ -189,12 +189,11 @@ export default class CreateTicket extends ModalCommand {
                         `### ${ticketTypeLabels[selectedType]} ticket\n` +
                         `<@${ctx.author.id}> A member of the support team will be with you soon.\n\n` +
                         answersText
-                    ),
-                    row
+                    )
                 );
 
             await ticket.messages.write({
-                components: [container],
+                components: [container, row],
                 flags: MessageFlags.IsComponentsV2,
                 allowed_mentions: {
                     parse: []

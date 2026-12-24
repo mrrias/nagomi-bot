@@ -3,8 +3,7 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.client = void 0;
 //  notes  //
-// bug reports cleaned
-// added a screenshot option to bug reports
+// 
 //  requirements  //
 require("dotenv/config");
 const seyfert_1 = require("seyfert");
