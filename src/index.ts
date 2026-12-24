@@ -1,14 +1,12 @@
 
-// 3.4
+// 3.5
 
 
 
 //  notes  //
 
-// changed prism -> nagomi
-// moved ticket close button out of embed
-// changes untested, but should work fine
-
+// channel list updated
+// untested, will test all changes before deploying update on bot
 
 
 //  requirements  //
