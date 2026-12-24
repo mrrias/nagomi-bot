@@ -1,9 +1,11 @@
 "use strict";
-// 3.3.2
+// 3.4
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.client = void 0;
 //  notes  //
-// 
+// changed prism -> nagomi
+// moved ticket close button out of embed
+// changes untested, but should work fine
 //  requirements  //
 require("dotenv/config");
 const seyfert_1 = require("seyfert");
