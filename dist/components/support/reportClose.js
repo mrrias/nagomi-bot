@@ -1,6 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 const seyfert_1 = require("seyfert");
+const config_1 = require("../../support/config");
 const closing_1 = require("../../support/closing");
 const state_1 = require("../../support/state");
 // close chat from support report
@@ -12,6 +13,14 @@ class CloseReportedVent extends seyfert_1.ComponentCommand {
             ctx.channelId !== process.env.SUPPORT_REPORT_CHANNEL_ID) {
             await ctx.write({
                 content: "This close button can only be used in the configured support report channel.",
+                flags: seyfert_1.MessageFlags.Ephemeral
+            });
+            return;
+        }
+        const allowedRoleIds = (0, config_1.supportRoleIds)();
+        if (!ctx.member.roles.keys.some(roleId => allowedRoleIds.includes(roleId))) {
+            await ctx.write({
+                content: "Only support staff can close support conversations.",
                 flags: seyfert_1.MessageFlags.Ephemeral
             });
             return;

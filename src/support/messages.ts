@@ -20,6 +20,10 @@ export function supportIntakeEmbed(vent: Vent) {
         .setTitle("Anonymous support request")
         .setFields([
             {
+                name: "Origin guild ID",
+                value: vent.sourceGuildId ?? "Bot DM"
+            },
+            {
                 name: "What is your reason for coming to us today?",
                 value: intake?.reason || "Not provided"
             },

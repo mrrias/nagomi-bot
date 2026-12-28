@@ -1,10 +1,12 @@
 "use strict";
-// 3.5
+// 4
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.client = void 0;
 //  notes  //
-// channel list updated
-// untested, will test all changes before deploying update on bot
+// AI ASSISTANCE USED
+// Nagomi bot has been dedicated to its support function. All other commands have been moved to a new server specific bot.
+// AI was used in the testing for these changes as well as testing of global functionality.
+// Further testing and development is planned to further improve this bot.
 //  requirements  //
 require("dotenv/config");
 const seyfert_1 = require("seyfert");
@@ -13,7 +15,7 @@ const client = new seyfert_1.Client({
     presence: shardId => ({
         status: seyfert_1.PresenceUpdateStatus.Online,
         activities: [{
-                name: "Use /help to get started!",
+                name: "Use /vent for support",
                 type: seyfert_1.ActivityType.Streaming
             }],
         since: Date.now(),

@@ -68,8 +68,7 @@ export default class VentIntake extends ModalCommand {
 
         if (
             queueChannel.type !== ChannelType.GuildText ||
-            !("guildId" in queueChannel) ||
-            (ctx.inGuild() && queueChannel.guildId !== ctx.guildId)
+            !("guildId" in queueChannel)
         ) {
             await ctx.editOrReply({
                 content: "SUPPORT_QUEUE_CHANNEL_ID must point to a text channel in the support server."
@@ -84,7 +83,8 @@ export default class VentIntake extends ModalCommand {
                 ctx.author.id,
                 queueChannel.guildId,
                 queueChannel.id,
-                intake
+                intake,
+                ctx.inGuild() ? ctx.guildId : undefined
             );
             const member = await ctx.client.users.fetch(ctx.author.id);
             await member.write({

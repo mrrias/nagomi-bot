@@ -27,6 +27,7 @@ function missingModmailConfiguration() {
         "SENIOR_SUPPORT_SUPPORT_ROLE_IDS",
         "STAFF_SUPPORT_SUPPORT_ROLE_IDS",
         "TRIAL_SUPPORT_SUPPORT_ROLE_IDS",
+        "SUPPORT_REPORT_CHANNEL_ID",
         "SUPPORT_TRANSCRIPT_CHANNEL_ID"
     ];
     return required.filter(name => configuredIds(name).length === 0);

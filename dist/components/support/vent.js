@@ -46,8 +46,7 @@ class VentIntake extends seyfert_1.ModalCommand {
             return;
         }
         if (queueChannel.type !== seyfert_1.ChannelType.GuildText ||
-            !("guildId" in queueChannel) ||
-            (ctx.inGuild() && queueChannel.guildId !== ctx.guildId)) {
+            !("guildId" in queueChannel)) {
             await ctx.editOrReply({
                 content: "SUPPORT_QUEUE_CHANNEL_ID must point to a text channel in the support server."
             });
@@ -56,7 +55,7 @@ class VentIntake extends seyfert_1.ModalCommand {
         let vent;
         let memberNotified = false;
         try {
-            vent = (0, state_1.createVent)(ctx.author.id, queueChannel.guildId, queueChannel.id, intake);
+            vent = (0, state_1.createVent)(ctx.author.id, queueChannel.guildId, queueChannel.id, intake, ctx.inGuild() ? ctx.guildId : undefined);
             const member = await ctx.client.users.fetch(ctx.author.id);
             await member.write({
                 embeds: [

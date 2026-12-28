@@ -1,7 +1,6 @@
 NEW = ctrl + enter
 DONE = ctrl + d
 
-✔ Edit channel list in bot @done(26-12-24 14:59)
-
-☐ Look at Shiro (old bot) code
-    ☐ Decide on potentially adding in prefix commands [?]
+☐ test global functionality
+☐ make support staff able to take multiple chats at once 
+    ☐ potentially switch from dm to ticket-like system.

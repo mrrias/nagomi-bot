@@ -39,13 +39,14 @@ function saveTickets() {
     (0, node_fs_1.renameSync)(temporaryPath, statePath);
 }
 // support conversation management
-function createVent(ownerId, guildId, queueChannelId, intake) {
+function createVent(ownerId, guildId, queueChannelId, intake, sourceGuildId) {
     const code = (0, node_crypto_1.randomBytes)(4).toString("hex").toUpperCase();
     const vent = {
         id: code,
         code,
         ownerId,
         guildId,
+        sourceGuildId,
         queueChannelId,
         status: "waiting",
         staffMessageIds: [],
@@ -81,6 +82,7 @@ function transcriptFor(vent, includeUserIds = true) {
     const header = [
         "Support conversation transcript",
         `Report used: ${vent.reportUsed ? "Yes" : "No"}`,
+        `Origin guild ID: ${vent.sourceGuildId ?? "Bot DM"}`,
         ...(includeUserIds
             ? [
                 `Member user ID: ${vent.ownerId}`,

@@ -3,6 +3,7 @@ import {
     type ComponentContext,
     MessageFlags
 } from "seyfert";
+import { supportRoleIds } from "../../support/config";
 import { closeSupportVent } from "../../support/closing";
 import { findOpenVentByCode } from "../../support/state";
 
@@ -19,6 +20,15 @@ export default class CloseReportedVent extends ComponentCommand {
         ) {
             await ctx.write({
                 content: "This close button can only be used in the configured support report channel.",
+                flags: MessageFlags.Ephemeral
+            });
+            return;
+        }
+
+        const allowedRoleIds = supportRoleIds();
+        if (!ctx.member.roles.keys.some(roleId => allowedRoleIds.includes(roleId))) {
+            await ctx.write({
+                content: "Only support staff can close support conversations.",
                 flags: MessageFlags.Ephemeral
             });
             return;

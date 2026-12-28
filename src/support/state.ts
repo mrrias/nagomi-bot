@@ -28,6 +28,7 @@ export type Vent = {
     code: string;
     ownerId: string;
     guildId: string;
+    sourceGuildId?: string;
     queueChannelId: string;
     queueMessageId?: string;
     status: "waiting" | "claimed" | "closed";
@@ -88,7 +89,8 @@ export function createVent(
     ownerId: string,
     guildId: string,
     queueChannelId: string,
-    intake: SupportIntake
+    intake: SupportIntake,
+    sourceGuildId?: string
 ) {
     const code = randomBytes(4).toString("hex").toUpperCase();
     const vent: Vent = {
@@ -96,6 +98,7 @@ export function createVent(
         code,
         ownerId,
         guildId,
+        sourceGuildId,
         queueChannelId,
         status: "waiting",
         staffMessageIds: [],
@@ -147,6 +150,7 @@ export function transcriptFor(vent: Vent, includeUserIds = true) {
     const header = [
         "Support conversation transcript",
         `Report used: ${vent.reportUsed ? "Yes" : "No"}`,
+        `Origin guild ID: ${vent.sourceGuildId ?? "Bot DM"}`,
         ...(includeUserIds
             ? [
                 `Member user ID: ${vent.ownerId}`,

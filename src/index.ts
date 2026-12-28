@@ -1,12 +1,15 @@
 
-// 3.5
+// 4
 
 
 
 //  notes  //
 
-// channel list updated
-// untested, will test all changes before deploying update on bot
+// AI ASSISTANCE USED
+// Nagomi bot has been dedicated to its support function. All other commands have been moved to a new server specific bot.
+// AI was used in the testing for these changes as well as testing of global functionality.
+
+// Further testing and development is planned to further improve this bot.
 
 
 //  requirements  //
@@ -25,7 +28,7 @@ const client = new Client({
     presence: shardId => ({
         status: PresenceUpdateStatus.Online,
         activities: [{
-            name: "Use /help to get started!",
+            name: "Use /vent for support",
             type: ActivityType.Streaming
         }],
         since: Date.now(),
