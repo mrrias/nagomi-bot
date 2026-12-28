@@ -41,7 +41,7 @@ let VentCommand = class VentCommand extends seyfert_1.Command {
                 .setLength({ min: 1, max: 1000 })
                 .setRequired(true)),
             new seyfert_1.Label()
-                .setLabel("What are some of the main emotions you are feeling?")
+                .setLabel("What emotions are you feeling?")
                 .setComponent(new seyfert_1.TextInput()
                 .setCustomId("support:vent:help")
                 .setStyle(seyfert_1.TextInputStyle.Paragraph)

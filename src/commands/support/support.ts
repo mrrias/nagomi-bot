@@ -54,7 +54,7 @@ export default class VentCommand extends Command {
                             .setRequired(true)
                     ),
                 new Label()
-                    .setLabel("What are some of the main emotions you are feeling?")
+                    .setLabel("What emotions are you feeling?")
                     .setComponent(
                         new TextInput()
                             .setCustomId("support:vent:help")
