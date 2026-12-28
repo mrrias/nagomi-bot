@@ -43,3 +43,5 @@ are handled by the configured support server.
 - [Documentation](https://mrrias.github.io/nagomi-tos-privacy/)
 - [Terms of Service](https://mrrias.github.io/nagomi-tos-privacy/terms.html)
 - [Privacy Policy](https://mrrias.github.io/nagomi-tos-privacy/privacy.html)
+
+![Nagomi Bot demo](assets/demo.gif)
