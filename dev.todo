@@ -1,9 +1,11 @@
 NEW = ctrl + enter
 DONE = ctrl + d
 
+
+☐ make support staff able to take multiple chats at once 
+    ☐ potentially switch from dm to ticket-like system.
+
 ☐ review... 
     ☐ data storage
     ☐ logging
     ☐ error handling
-☐ make support staff able to take multiple chats at once 
-    ☐ potentially switch from dm to ticket-like system.
