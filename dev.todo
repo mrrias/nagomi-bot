@@ -1,9 +1,7 @@
 NEW = ctrl + enter
 DONE = ctrl + d
 
-✔ move docker files from server to repo @done(26-12-29 12:35)
-✔ optomize docker files @done(26-12-29 12:40)
+✔ test global functionality @done(26-12-29 14:08)
 
-☐ test global functionality
 ☐ make support staff able to take multiple chats at once 
     ☐ potentially switch from dm to ticket-like system.
