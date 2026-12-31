@@ -2,7 +2,7 @@ NEW = ctrl + enter
 DONE = ctrl + d
 
 
-☐ send message when bot is added to server with short description, instructions and link to server.
+✔ send message when bot is added to server with short description, instructions and link to server. @done(27-01-01 00:32)
 ☐ add way for those using the bot to apply
     ☐ invite to server via ephimeral msg
     ☐ start ap process

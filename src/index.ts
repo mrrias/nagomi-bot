@@ -1,15 +1,11 @@
 
-// 4.1
+// 4.2
 
 
 
 //  notes  //
 
-// AI ASSISTANCE USED
-// Nagomi bot has been dedicated to its support function. All other commands have been moved to a new server specific bot.
-// AI was used in the testing for these changes as well as testing of global functionality.
-
-// Further testing and development is planned to further improve this bot.
+// Added greet msg apon bot added to server.
 
 
 //  requirements  //

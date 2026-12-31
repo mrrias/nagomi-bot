@@ -1,5 +1,7 @@
 // modmail configuration
 
+export const supportServerInvite = "https://discord.gg/6JnmHpChCn";
+
 export function configuredIds(name: string) {
     return (process.env[name] ?? "")
         .split(",")

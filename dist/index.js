@@ -1,12 +1,9 @@
 "use strict";
-// 4.1
+// 4.2
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.client = void 0;
 //  notes  //
-// AI ASSISTANCE USED
-// Nagomi bot has been dedicated to its support function. All other commands have been moved to a new server specific bot.
-// AI was used in the testing for these changes as well as testing of global functionality.
-// Further testing and development is planned to further improve this bot.
+// Added greet msg apon bot added to server.
 //  requirements  //
 require("dotenv/config");
 const seyfert_1 = require("seyfert");

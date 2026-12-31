@@ -14,6 +14,7 @@ conversation through direct messages with the bot.
 - Relays messages between members and assigned staff through DMs
 - Supports reporting and close requests
 - Sends conversation transcripts to a configured support channel
+- Welcomes newly added servers with a brief `/vent` introduction
 
 ## How it works
 

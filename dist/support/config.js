@@ -1,10 +1,12 @@
 "use strict";
 // modmail configuration
 Object.defineProperty(exports, "__esModule", { value: true });
+exports.supportServerInvite = void 0;
 exports.configuredIds = configuredIds;
 exports.supportRoleIds = supportRoleIds;
 exports.headStaffRoleIds = headStaffRoleIds;
 exports.missingModmailConfiguration = missingModmailConfiguration;
+exports.supportServerInvite = "https://discord.gg/6JnmHpChCn";
 function configuredIds(name) {
     return (process.env[name] ?? "")
         .split(",")
