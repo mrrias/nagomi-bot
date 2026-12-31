@@ -1,6 +1,10 @@
 NEW = ctrl + enter
 DONE = ctrl + d
 
+
+☐ fix close message (clean, more minimal)
+    ☐ make sure closure msg goes to staff also 
+
 ☐ add way for those using the bot to apply
     ☐ invite to server via ephimeral msg
     ☐ start ap process

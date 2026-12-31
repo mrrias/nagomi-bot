@@ -16,7 +16,7 @@ import { headStaffRoleIds, supportRoleIds } from "./config";
 export function supportIntakeEmbed(vent: Vent) {
     const intake = vent.intake;
     const embed = new Embed()
-        .setColor(0xff99e9)
+        .setColor(0xFF99BD)
         .setTitle("Anonymous support request")
         .setFields([
             {
@@ -48,7 +48,7 @@ export function supportMessageEmbed(
     attachmentUrls: string[] = []
 ) {
     return new Embed()
-        .setColor(0xff99e9)
+        .setColor(0xFF99BD)
         .setTitle(title)
         .setDescription(messageText(content, attachmentUrls))
         .setTimestamp();

@@ -44,7 +44,7 @@ function supportIntakeEmbed(vent) {
 }
 function supportMessageEmbed(title, content, attachmentUrls = []) {
     return new seyfert_1.Embed()
-        .setColor(0xff99e9)
+        .setColor(0xED5858)
         .setTitle(title)
         .setDescription(messageText(content, attachmentUrls))
         .setTimestamp();
