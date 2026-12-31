@@ -1,12 +1,14 @@
 "use strict";
 // modmail configuration
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.supportServerInvite = void 0;
+exports.privacyPolicyUrl = exports.termsOfServiceUrl = exports.supportServerInvite = void 0;
 exports.configuredIds = configuredIds;
 exports.supportRoleIds = supportRoleIds;
 exports.headStaffRoleIds = headStaffRoleIds;
 exports.missingModmailConfiguration = missingModmailConfiguration;
 exports.supportServerInvite = "https://discord.gg/6JnmHpChCn";
+exports.termsOfServiceUrl = "https://mrrias.github.io/nagomi-tos-privacy/terms.html";
+exports.privacyPolicyUrl = "https://mrrias.github.io/nagomi-tos-privacy/privacy.html";
 function configuredIds(name) {
     return (process.env[name] ?? "")
         .split(",")

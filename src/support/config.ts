@@ -1,6 +1,8 @@
 // modmail configuration
 
 export const supportServerInvite = "https://discord.gg/6JnmHpChCn";
+export const termsOfServiceUrl = "https://mrrias.github.io/nagomi-tos-privacy/terms.html";
+export const privacyPolicyUrl = "https://mrrias.github.io/nagomi-tos-privacy/privacy.html";
 
 export function configuredIds(name: string) {
     return (process.env[name] ?? "")

@@ -1,9 +1,9 @@
 "use strict";
-// 4.2
+// 4.2.1
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.client = void 0;
 //  notes  //
-// Added greet msg apon bot added to server.
+// greeting message for fixed and formatted
 //  requirements  //
 require("dotenv/config");
 const seyfert_1 = require("seyfert");

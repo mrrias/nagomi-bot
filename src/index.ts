@@ -1,11 +1,11 @@
 
-// 4.2
+// 4.2.1
 
 
 
 //  notes  //
 
-// Added greet msg apon bot added to server.
+// greeting message for fixed and formatted
 
 
 //  requirements  //
