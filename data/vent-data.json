@@ -1,3 +1,22 @@
 {
-  "tickets": []
+  "tickets": [
+    {
+      "id": "31705C4F",
+      "code": "31705C4F",
+      "ownerId": "296192111106195456",
+      "guildId": "1376928479160963083",
+      "queueChannelId": "1580798106797084672",
+      "status": "waiting",
+      "staffMessageIds": [],
+      "messages": [],
+      "intake": {
+        "reason": "Hi",
+        "help": "It",
+        "additionalDetails": "Work"
+      },
+      "reportUsed": false,
+      "openedAt": "2026-12-31T17:38:01.497Z",
+      "queueMessageId": "1588249891971399711"
+    }
+  ]
 }

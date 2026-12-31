@@ -64,8 +64,8 @@ VentCommand = __decorate([
     (0, seyfert_1.Declare)({
         name: "vent",
         description: "Open an anonymous support conversation.",
-        integrationTypes: ["GuildInstall"],
-        contexts: ["Guild", "BotDM"]
+        integrationTypes: ["GuildInstall", "UserInstall"],
+        contexts: ["Guild", "BotDM", "PrivateChannel"]
     })
 ], VentCommand);
 exports.default = VentCommand;

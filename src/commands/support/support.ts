@@ -16,8 +16,8 @@ import { findOpenVentByOwner } from "../../support/state";
 @Declare({
     name: "vent",
     description: "Open an anonymous support conversation.",
-    integrationTypes: ["GuildInstall"],
-    contexts: ["Guild", "BotDM"]
+    integrationTypes: ["GuildInstall", "UserInstall"],
+    contexts: ["Guild", "BotDM", "PrivateChannel"]
 })
 export default class VentCommand extends Command {
     async run(ctx: CommandContext) {
