@@ -1,10 +1,10 @@
 
-// 4.4
+// 4.5
 
 
 //  notes  //
 
-// added SQLite-backed support conversation storage.
+// apply cmd added
 
 
 //  requirements  //

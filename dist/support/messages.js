@@ -79,10 +79,7 @@ async function postQueueNotice(client, vent) {
 async function sendTranscript(client, vent, closedBy) {
     const channelId = await getLogChannel(client, vent, process.env.SUPPORT_TRANSCRIPT_CHANNEL_ID, "SUPPORT_TRANSCRIPT_CHANNEL_ID");
     await client.messages.write(channelId, {
-        content: "## Closed anonymous support conversation\n" +
-            `Member user ID: ${vent.ownerId}\n` +
-            `Assigned staff user ID: ${vent.staffId ?? "Unclaimed"}\n` +
-            `Closed by user ID: ${closedBy}`,
+        embeds: [closedTranscriptEmbed(vent, closedBy)],
         files: [transcriptAttachment(vent)]
     });
 }
@@ -150,8 +147,52 @@ async function getLogChannel(client, vent, channelId, settingName) {
 }
 function transcriptAttachment(vent, includeUserIds = true) {
     return new seyfert_1.AttachmentBuilder()
-        .setName("support-transcript.txt")
+        .setName(`support-transcript-${vent.code}.txt`)
         .setFile("buffer", Buffer.from((0, state_1.transcriptFor)(vent, includeUserIds), "utf8"));
+}
+function closedTranscriptEmbed(vent, closedBy) {
+    return new seyfert_1.Embed()
+        .setColor(0xFF99BD)
+        .setTitle(`Support conversation closed - ${vent.code}`)
+        .setDescription("The complete conversation transcript is attached.")
+        .setFields([
+        {
+            name: "Member ID",
+            value: `\`${vent.ownerId}\``,
+            inline: true
+        },
+        {
+            name: "Assigned staff ID",
+            value: vent.staffId ? `\`${vent.staffId}\`` : "Unassigned",
+            inline: true
+        },
+        {
+            name: "Closed by",
+            value: `\`${closedBy}\``,
+            inline: true
+        },
+        {
+            name: "Origin",
+            value: vent.sourceGuildId ? `\`${vent.sourceGuildId}\`` : "Bot DM",
+            inline: true
+        },
+        {
+            name: "Opened",
+            value: vent.openedAt,
+            inline: true
+        },
+        {
+            name: "Messages",
+            value: String(vent.messages.length),
+            inline: true
+        },
+        {
+            name: "Reported",
+            value: vent.reportUsed ? "Yes" : "No",
+            inline: true
+        }
+    ])
+        .setTimestamp();
 }
 // message formatting
 function messageText(content, attachmentUrls) {

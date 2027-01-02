@@ -2,6 +2,7 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 const seyfert_1 = require("seyfert");
 const types_1 = require("../../tickets/types");
+const config_1 = require("../../support/config");
 // ticket category component
 class SelectTicketType extends seyfert_1.ComponentCommand {
     componentType = "StringSelect";
@@ -18,6 +19,13 @@ class SelectTicketType extends seyfert_1.ComponentCommand {
         if (!selectedType || !(0, types_1.isTicketType)(selectedType)) {
             await ctx.write({
                 content: "Please choose a valid ticket type.",
+                flags: seyfert_1.MessageFlags.Ephemeral
+            });
+            return;
+        }
+        if (selectedType === "apply") {
+            await ctx.write({
+                content: `Apply for a staff position here: ${config_1.staffApplicationUrl}\nPlease join our support server before submitting your application: ${config_1.supportServerInvite}`,
                 flags: seyfert_1.MessageFlags.Ephemeral
             });
             return;

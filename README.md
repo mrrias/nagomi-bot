@@ -13,7 +13,7 @@ conversation through direct messages with the bot.
 - Lets support staff claim conversations
 - Relays messages between members and assigned staff through DMs
 - Supports reporting and close requests
-- Sends conversation transcripts to a configured support channel
+- Sends readable closure summaries and full transcripts to a configured support channel
 - Welcomes newly added servers with a brief `/vent` introduction
 
 ## How it works
@@ -50,6 +50,7 @@ updating; `-v` deletes the database volume.
 
 | Command | Description |
 | --- | --- |
+| `/apply` | Open the staff application and support-server links |
 | `/vent` | Start an anonymous support conversation |
 | `/report` | Report your active support conversation |
 | `/options action:request_close` | Ask staff to close your active conversation |

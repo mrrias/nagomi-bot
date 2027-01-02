@@ -265,41 +265,42 @@ function removeVent(ventId) {
 // support transcripts
 function transcriptFor(vent, includeUserIds = true) {
     const header = [
-        "Support conversation transcript",
-        `Report used: ${vent.reportUsed ? "Yes" : "No"}`,
-        `Origin guild ID: ${vent.sourceGuildId ?? "Bot DM"}`,
+        `# Support conversation ${vent.code}`,
+        "## Details",
+        `- **Report used:** ${vent.reportUsed ? "Yes" : "No"}`,
+        `- **Origin guild ID:** ${vent.sourceGuildId ?? "Bot DM"}`,
         ...(includeUserIds
             ? [
-                `Member user ID: ${vent.ownerId}`,
-                `Assigned staff user ID: ${vent.staffId ?? "Unclaimed"}`
+                `- **Member user ID:** ${vent.ownerId}`,
+                `- **Assigned staff user ID:** ${vent.staffId ?? "Unclaimed"}`
             ]
             : []),
-        `Opened: ${formatTranscriptTimestamp(vent.openedAt)}`
+        `- **Opened:** ${formatTranscriptTimestamp(vent.openedAt)}`
     ].join("\n");
     const intake = vent.intake
         ? [
-            "Intake:",
-            `Reason: ${vent.intake.reason}`,
-            `How we can help: ${vent.intake.help}`,
+            "## Intake",
+            `**Reason:** ${vent.intake.reason}`,
+            `**How we can help:** ${vent.intake.help}`,
             ...(vent.intake.additionalDetails
-                ? [`Additional details: ${vent.intake.additionalDetails}`]
+                ? [`**Additional details:** ${vent.intake.additionalDetails}`]
                 : [])
         ].join("\n")
         : undefined;
     const messages = vent.messages.length
-        ? vent.messages.flatMap(message => {
+        ? vent.messages.map(message => {
             const label = message.sender === "member" ? "Member" : "Staff";
-            const attachments = message.attachments.map(url => `  Attachment: ${url}`);
             return [
-                `[${formatTranscriptTimestamp(message.createdAt)}] ${label}: ${message.content || "[no text content]"}`,
-                ...attachments
-            ];
-        })
-        : ["No messages recorded."];
+                `### ${label} - ${formatTranscriptTimestamp(message.createdAt)}`,
+                message.content || "[No text content]",
+                ...message.attachments.map(url => `- Attachment: ${url}`)
+            ].join("\n");
+        }).join("\n\n---\n\n")
+        : "No messages recorded.";
     return [
         header,
         intake,
-        ["Messages:", ...messages].join("\n")
+        `## Messages\n\n${messages}`
     ].filter(Boolean).join("\n\n");
 }
 function formatTranscriptTimestamp(timestamp) {

@@ -60,6 +60,9 @@ test("creates and persists SQLite support state across restarts", () => {
             assert.equal(state.findOpenVentByCode(vent.code).id, vent.id);
             assert.equal(state.findOpenVentsByStaff("staff-1", "dm-1").length, 1);
             const transcript = state.transcriptFor(vent);
+            assert.match(transcript, /^# Support conversation/m);
+            assert.match(transcript, /^## Intake/m);
+            assert.match(transcript, /^## Messages/m);
             assert.match(transcript, /Please help/);
             assert.match(transcript, /https:\\/\\/example\\.test\\/attachment/);
             state.removeVent(vent.id);
