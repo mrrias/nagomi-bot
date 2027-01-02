@@ -11,7 +11,7 @@ const config_1 = require("../../support/config");
 const applicationEmbed = new seyfert_1.Embed()
     .setColor(0xff99e9)
     .setTitle("Apply to the Nagomi team")
-    .setDescription("Interested in joining the team? Submit your staff application using the button below. Please join our support server to connect with the team and receive updates.");
+    .setDescription("Interested in joining the team? Submit your staff application using the button below. Staff must be members of our server, so please join to connect with the team and receive updates.");
 const applicationButtons = [
     new seyfert_1.ActionRow().setComponents([
         new seyfert_1.Button()
@@ -19,7 +19,7 @@ const applicationButtons = [
             .setStyle(seyfert_1.ButtonStyle.Link)
             .setURL(config_1.staffApplicationUrl),
         new seyfert_1.Button()
-            .setLabel("Join Support Server")
+            .setLabel("Join")
             .setStyle(seyfert_1.ButtonStyle.Link)
             .setURL(config_1.supportServerInvite)
     ])
@@ -28,7 +28,8 @@ let ApplyCommand = class ApplyCommand extends seyfert_1.Command {
     async run(ctx) {
         await ctx.write({
             embeds: [applicationEmbed],
-            components: applicationButtons
+            components: applicationButtons,
+            flags: seyfert_1.MessageFlags.Ephemeral
         });
     }
 };
