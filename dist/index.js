@@ -1,9 +1,9 @@
 "use strict";
-// 4.5
+// 4.6
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.client = void 0;
 //  notes  //
-// apply cmd added
+// join msg updated
 //  requirements  //
 require("dotenv/config");
 const seyfert_1 = require("seyfert");

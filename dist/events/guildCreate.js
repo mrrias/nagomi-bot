@@ -6,13 +6,17 @@ const config_1 = require("../support/config");
 const welcomeEmbed = new seyfert_1.Embed()
     .setColor(0xff99e9)
     .setTitle("Welcome to Nagomi!")
-    .setDescription("I'm an anonymous support bot. Use `/vent` to start a private support conversation with our team.");
+    .setDescription("I'm an anonymous support bot. Use `/vent` to start a private support conversation with our team.\n\nInterested in joining the team? Apply using the button below. Staff must be members of this server.");
 const welcomeComponents = [
     new seyfert_1.ActionRow().setComponents([
         new seyfert_1.Button()
-            .setLabel("Server")
+            .setLabel("Join")
             .setStyle(seyfert_1.ButtonStyle.Link)
             .setURL(config_1.supportServerInvite),
+        new seyfert_1.Button()
+            .setLabel("Apply")
+            .setStyle(seyfert_1.ButtonStyle.Link)
+            .setURL(config_1.staffApplicationUrl),
         new seyfert_1.Button()
             .setLabel("Terms")
             .setStyle(seyfert_1.ButtonStyle.Link)
@@ -20,12 +24,7 @@ const welcomeComponents = [
         new seyfert_1.Button()
             .setLabel("Privacy")
             .setStyle(seyfert_1.ButtonStyle.Link)
-            .setURL(config_1.privacyPolicyUrl),
-        new seyfert_1.Button()
-            .setLabel("Help / Volunteer [Coming Soon]")
-            .setCustomId("welcome:volunteer:coming-soon")
-            .setStyle(seyfert_1.ButtonStyle.Secondary)
-            .setDisabled(true)
+            .setURL(config_1.privacyPolicyUrl)
     ])
 ];
 function messageTimestamp(messageId) {

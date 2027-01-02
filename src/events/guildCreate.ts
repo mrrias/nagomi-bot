@@ -9,6 +9,7 @@ import {
 import { shouldWelcomeGuild } from "./guildTracking";
 import {
     privacyPolicyUrl,
+    staffApplicationUrl,
     supportServerInvite,
     termsOfServiceUrl
 } from "../support/config";
@@ -17,15 +18,19 @@ const welcomeEmbed = new Embed()
     .setColor(0xff99e9)
     .setTitle("Welcome to Nagomi!")
     .setDescription(
-        "I'm an anonymous support bot. Use `/vent` to start a private support conversation with our team."
+        "I'm an anonymous support bot. Use `/vent` to start a private support conversation with our team.\n\nInterested in joining the team? Apply using the button below. Staff must be members of this server."
     );
 
 const welcomeComponents = [
     new ActionRow<Button>().setComponents([
         new Button()
-            .setLabel("Server")
+            .setLabel("Join")
             .setStyle(ButtonStyle.Link)
             .setURL(supportServerInvite),
+        new Button()
+            .setLabel("Apply")
+            .setStyle(ButtonStyle.Link)
+            .setURL(staffApplicationUrl),
         new Button()
             .setLabel("Terms")
             .setStyle(ButtonStyle.Link)
@@ -33,12 +38,7 @@ const welcomeComponents = [
         new Button()
             .setLabel("Privacy")
             .setStyle(ButtonStyle.Link)
-            .setURL(privacyPolicyUrl),
-        new Button()
-            .setLabel("Help / Volunteer [Coming Soon]")
-            .setCustomId("welcome:volunteer:coming-soon")
-            .setStyle(ButtonStyle.Secondary)
-            .setDisabled(true)
+            .setURL(privacyPolicyUrl)
     ])
 ];
 
