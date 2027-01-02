@@ -1,11 +1,10 @@
 
-// 4.3
-
+// 4.4
 
 
 //  notes  //
 
-// vent user side install fixed
+// added SQLite-backed support conversation storage.
 
 
 //  requirements  //

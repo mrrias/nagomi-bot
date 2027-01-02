@@ -9,9 +9,11 @@ import {
     supportMessageEmbed
 } from "../../support/messages";
 import {
+    addStaffMessageId,
+    clearStaffMessageIds,
     findOpenVentByCode,
     findOpenVentsByStaff,
-    saveTickets
+    saveVent
 } from "../../support/state";
 
 // support claim component
@@ -85,14 +87,14 @@ export default class ClaimVent extends ComponentCommand {
             });
             vent.staffId = ctx.author.id;
             vent.staffDmChannelId = initialMessage.channelId;
-            vent.staffMessageIds.push(initialMessage.id);
+            addStaffMessageId(vent, initialMessage.id);
             vent.status = "claimed";
-            saveTickets();
+            saveVent(vent);
 
             const intakeMessage = await staff.write({
                 embeds: [supportIntakeEmbed(vent)]
             });
-            vent.staffMessageIds.push(intakeMessage.id);
+            addStaffMessageId(vent, intakeMessage.id);
 
             for (const message of vent.messages) {
                 const forwarded = await staff.write({
@@ -104,9 +106,8 @@ export default class ClaimVent extends ComponentCommand {
                         )
                     ]
                 });
-                vent.staffMessageIds.push(forwarded.id);
+                addStaffMessageId(vent, forwarded.id);
             }
-            saveTickets();
 
             await ctx.message.edit({
                 content: "A support conversation has been claimed by staff.",
@@ -132,8 +133,8 @@ export default class ClaimVent extends ComponentCommand {
             vent.status = "waiting";
             vent.staffId = undefined;
             vent.staffDmChannelId = undefined;
-            vent.staffMessageIds = [];
-            saveTickets();
+            saveVent(vent);
+            clearStaffMessageIds(vent);
             ctx.client.logger.error(
                 `[MODMAIL] Failed to claim support conversation ${vent.code} for member user ID ${vent.ownerId} by staff user ID ${ctx.author.id}.`,
                 error

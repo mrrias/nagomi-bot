@@ -17,7 +17,7 @@ const config_1 = require("./config");
 function supportIntakeEmbed(vent) {
     const intake = vent.intake;
     const embed = new seyfert_1.Embed()
-        .setColor(0xff99e9)
+        .setColor(0xFF99BD)
         .setTitle("Anonymous support request")
         .setFields([
         {
@@ -44,7 +44,7 @@ function supportIntakeEmbed(vent) {
 }
 function supportMessageEmbed(title, content, attachmentUrls = []) {
     return new seyfert_1.Embed()
-        .setColor(0xED5858)
+        .setColor(0xFF99BD)
         .setTitle(title)
         .setDescription(messageText(content, attachmentUrls))
         .setTimestamp();
@@ -94,7 +94,7 @@ async function reportVent(client, vent, reason) {
     }
     const previouslyReported = vent.reportUsed;
     vent.reportUsed = true;
-    (0, state_1.saveTickets)();
+    (0, state_1.saveVent)(vent);
     try {
         await client.messages.write(channelId, {
             content: `${seniorRoles.map(roleId => `<@&${roleId}>`).join(" ")}\n` +
@@ -110,7 +110,7 @@ async function reportVent(client, vent, reason) {
     }
     catch (error) {
         vent.reportUsed = previouslyReported;
-        (0, state_1.saveTickets)();
+        (0, state_1.saveVent)(vent);
         throw error;
     }
 }

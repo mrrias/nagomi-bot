@@ -29,6 +29,23 @@ Nagomi keeps one active conversation per member and one active claim per staff
 member. A member can start `/vent` from a guild or from a DM, but support requests
 are handled by the configured support server.
 
+## Data storage
+
+Active support conversations are stored in SQLite at `data/nagomi.sqlite`.
+Docker Compose keeps this directory in the `nagomi-data` named volume. The
+database is created automatically on startup. Keep the volume when updating or
+recreating the container; deleting it permanently deletes active conversation
+data.
+
+The database is intended for one bot instance on one host. Back up the database
+with SQLite's online backup API rather than copying the database file while the
+bot is running.
+
+For deployment, keep the same Compose project name and named volume used by
+the current bot, then run `docker compose up -d --build`. Check startup with
+`docker compose logs -f discord-bot`. Do not use `docker compose down -v` when
+updating; `-v` deletes the database volume.
+
 ## Commands
 
 | Command | Description |

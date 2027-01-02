@@ -5,9 +5,8 @@ DONE = ctrl + d
 ☐ fix close message (clean, more minimal)
     ☐ make sure closure msg goes to staff also 
 
-☐ add way for those using the bot to apply
-    ☐ invite to server via ephimeral msg
-    ☐ start ap process
+☐ add staff apply command for all members to apply to help as staff
+
 ☐ create chat review function (for members)
 
 ☐ make support staff able to take multiple chats at once 

@@ -65,7 +65,7 @@ class VentIntake extends seyfert_1.ModalCommand {
             memberNotified = true;
             const queueMessage = await (0, messages_1.postQueueNotice)(ctx.client, vent);
             vent.queueMessageId = queueMessage.id;
-            (0, state_1.saveTickets)();
+            (0, state_1.saveVent)(vent);
         }
         catch (error) {
             if (vent) {

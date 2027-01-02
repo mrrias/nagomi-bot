@@ -1,8 +1,9 @@
 import { createEvent } from "seyfert";
 import {
+    addStaffMessageId,
+    addVentMessage,
     findOpenVentByOwner,
-    findOpenVentsByStaff,
-    saveTickets
+    findOpenVentsByStaff
 } from "../support/state";
 import { supportMessageEmbed } from "../support/messages";
 
@@ -43,13 +44,12 @@ export default createEvent({
                         supportMessageEmbed("Support team", text, attachments)
                     ]
                 });
-                vent.messages.push({
+                addVentMessage(vent, {
                     sender: "staff",
                     content: text,
                     attachments,
                     createdAt: new Date().toISOString()
                 });
-                saveTickets();
             } catch (error) {
                 client.logger.error(`[MODMAIL] Failed to relay a staff reply for support conversation ${vent.code}.`, error);
                 await client.messages.write(message.channelId, {
@@ -105,7 +105,7 @@ export default createEvent({
                         )
                     ]
                 });
-                vent.staffMessageIds.push(forwarded.id);
+                addStaffMessageId(vent, forwarded.id);
             } catch (error) {
                 client.logger.error(`[MODMAIL] Failed to relay a member message for support conversation ${vent.code}.`, error);
                 await client.messages.write(message.channelId, {
@@ -120,12 +120,11 @@ export default createEvent({
             }
         }
 
-        vent.messages.push({
+        addVentMessage(vent, {
             sender: "member",
             content: text,
             attachments,
             createdAt: new Date().toISOString()
         });
-        saveTickets();
     }
 });

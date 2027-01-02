@@ -1,9 +1,9 @@
 "use strict";
-// 4.3
+// 4.4
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.client = void 0;
 //  notes  //
-// vent user side install fixed
+// added SQLite-backed support conversation storage.
 //  requirements  //
 require("dotenv/config");
 const seyfert_1 = require("seyfert");

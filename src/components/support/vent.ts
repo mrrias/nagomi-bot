@@ -13,7 +13,7 @@ import {
     createVent,
     findOpenVentByOwner,
     removeVent,
-    saveTickets,
+    saveVent,
     type SupportIntake
 } from "../../support/state";
 
@@ -99,7 +99,7 @@ export default class VentIntake extends ModalCommand {
 
             const queueMessage = await postQueueNotice(ctx.client, vent);
             vent.queueMessageId = queueMessage.id;
-            saveTickets();
+            saveVent(vent);
         } catch (error) {
             if (vent) {
                 removeVent(vent.id);

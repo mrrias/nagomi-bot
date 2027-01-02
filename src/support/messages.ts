@@ -8,7 +8,7 @@ import {
     type UsingClient
 } from "seyfert";
 import type { Vent } from "./state";
-import { saveTickets, transcriptFor } from "./state";
+import { saveVent, transcriptFor } from "./state";
 import { headStaffRoleIds, supportRoleIds } from "./config";
 
 // queue messages
@@ -129,7 +129,7 @@ export async function reportVent(
 
     const previouslyReported = vent.reportUsed;
     vent.reportUsed = true;
-    saveTickets();
+    saveVent(vent);
     try {
         await client.messages.write(channelId, {
             content:
@@ -145,7 +145,7 @@ export async function reportVent(
         });
     } catch (error) {
         vent.reportUsed = previouslyReported;
-        saveTickets();
+        saveVent(vent);
         throw error;
     }
 }

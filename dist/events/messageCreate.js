@@ -34,13 +34,12 @@ exports.default = (0, seyfert_1.createEvent)({
                         (0, messages_1.supportMessageEmbed)("Support team", text, attachments)
                     ]
                 });
-                vent.messages.push({
+                (0, state_1.addVentMessage)(vent, {
                     sender: "staff",
                     content: text,
                     attachments,
                     createdAt: new Date().toISOString()
                 });
-                (0, state_1.saveTickets)();
             }
             catch (error) {
                 client.logger.error(`[MODMAIL] Failed to relay a staff reply for support conversation ${vent.code}.`, error);
@@ -80,7 +79,7 @@ exports.default = (0, seyfert_1.createEvent)({
                         (0, messages_1.supportMessageEmbed)("Member message", text, attachments)
                     ]
                 });
-                vent.staffMessageIds.push(forwarded.id);
+                (0, state_1.addStaffMessageId)(vent, forwarded.id);
             }
             catch (error) {
                 client.logger.error(`[MODMAIL] Failed to relay a member message for support conversation ${vent.code}.`, error);
@@ -92,12 +91,11 @@ exports.default = (0, seyfert_1.createEvent)({
                 return;
             }
         }
-        vent.messages.push({
+        (0, state_1.addVentMessage)(vent, {
             sender: "member",
             content: text,
             attachments,
             createdAt: new Date().toISOString()
         });
-        (0, state_1.saveTickets)();
     }
 });

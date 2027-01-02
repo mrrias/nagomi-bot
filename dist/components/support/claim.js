@@ -62,22 +62,21 @@ class ClaimVent extends seyfert_1.ComponentCommand {
             });
             vent.staffId = ctx.author.id;
             vent.staffDmChannelId = initialMessage.channelId;
-            vent.staffMessageIds.push(initialMessage.id);
+            (0, state_1.addStaffMessageId)(vent, initialMessage.id);
             vent.status = "claimed";
-            (0, state_1.saveTickets)();
+            (0, state_1.saveVent)(vent);
             const intakeMessage = await staff.write({
                 embeds: [(0, messages_1.supportIntakeEmbed)(vent)]
             });
-            vent.staffMessageIds.push(intakeMessage.id);
+            (0, state_1.addStaffMessageId)(vent, intakeMessage.id);
             for (const message of vent.messages) {
                 const forwarded = await staff.write({
                     embeds: [
                         (0, messages_1.supportMessageEmbed)("Member message", message.content, message.attachments)
                     ]
                 });
-                vent.staffMessageIds.push(forwarded.id);
+                (0, state_1.addStaffMessageId)(vent, forwarded.id);
             }
-            (0, state_1.saveTickets)();
             await ctx.message.edit({
                 content: "A support conversation has been claimed by staff.",
                 components: []
@@ -99,8 +98,8 @@ class ClaimVent extends seyfert_1.ComponentCommand {
             vent.status = "waiting";
             vent.staffId = undefined;
             vent.staffDmChannelId = undefined;
-            vent.staffMessageIds = [];
-            (0, state_1.saveTickets)();
+            (0, state_1.saveVent)(vent);
+            (0, state_1.clearStaffMessageIds)(vent);
             ctx.client.logger.error(`[MODMAIL] Failed to claim support conversation ${vent.code} for member user ID ${vent.ownerId} by staff user ID ${ctx.author.id}.`, error);
             await ctx.followup({
                 content: "The support conversation could not be claimed. Please check that your DMs are open and try again.",
